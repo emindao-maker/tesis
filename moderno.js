@@ -72,3 +72,78 @@
     if (!chat.hidden) achicar();
   }).observe(chat, { attributes: true, attributeFilter: ["hidden"] });
 })();
+
+/* ---------- Actualizaciones: avisa cuando la página publicada es más nueva ---------- */
+(function () {
+  "use strict";
+  var d = document;
+  var cargada = Date.parse(d.lastModified) || Date.now();
+  var barra = null, avisada = 0;
+  var q = new URLSearchParams(location.search);
+  var app = null;
+  var ua = navigator.userAgent.match(/TesisApp\/(\d+)/);
+  try {
+    if (ua) app = { so: "android", v: +ua[1] };
+    else if (q.get("app") === "windows") { app = { so: "windows", v: +q.get("av") || 1 }; sessionStorage.setItem("tesis-app", app.v); }
+    else if (sessionStorage.getItem("tesis-app")) app = { so: "windows", v: +sessionStorage.getItem("tesis-app") };
+  } catch (e) {}
+  var ARCHIVOS = { android: "Tesis.apk", windows: "Tesis-instalar.exe" };
+
+  function mostrar(titulo, texto, boton, accion) {
+    if (barra) barra.remove();
+    barra = d.createElement("div");
+    barra.className = "act"; barra.setAttribute("role", "alert");
+    barra.innerHTML = '<div><b></b><span></span></div><button type="button" class="act-si"></button><button type="button" class="act-no" aria-label="Cerrar aviso">×</button>';
+    barra.querySelector("b").textContent = titulo;
+    barra.querySelector("span").textContent = texto;
+    var si = barra.querySelector(".act-si");
+    if (boton) { si.textContent = boton; si.addEventListener("click", accion); } else si.hidden = true;
+    barra.querySelector(".act-no").addEventListener("click", function () { barra.remove(); barra = null; });
+    d.body.appendChild(barra);
+  }
+  function actualizar() {
+    var propios = [].map.call(d.querySelectorAll('script[src],link[rel="stylesheet"][href]'), function (e) { return e.src || e.href; })
+      .filter(function (u) { return u.indexOf(location.origin) === 0; });
+    var limpiar = window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : Promise.resolve();
+    limpiar.then(function () { return Promise.all(propios.map(function (u) { return fetch(u, { cache: "reload" }).catch(function () {}); })); })
+      .then(function () {
+        var p = new URLSearchParams(location.search); p.set("v", Date.now());
+        location.replace(location.pathname + "?" + p.toString() + location.hash);
+      });
+  }
+  function notificar() {
+    if (!("Notification" in window) || Notification.permission !== "granted" || !navigator.serviceWorker) return;
+    navigator.serviceWorker.ready.then(function (r) {
+      r.showNotification("Tesis: actualización disponible", { body: "Toca para descargar la versión nueva.", icon: "icono-192.png", tag: "tesis-act" });
+    }).catch(function () {});
+  }
+  function buscar(manual) {
+    var marca = Date.now();
+    var web = fetch("index.html?_=" + marca, { method: "HEAD", cache: "no-store" })
+      .then(function (r) { return Date.parse(r.headers.get("last-modified")) || 0; });
+    var nativa = app ? fetch("version.json?_=" + marca, { cache: "no-store" }).then(function (r) { return r.json(); }) : Promise.resolve(null);
+    Promise.all([web, nativa]).then(function (res) {
+      if (app && res[1] && res[1][app.so] > app.v) {
+        mostrar("Nueva versión de la aplicación", "Descárgala e instálala sobre la actual.", "Descargar", function () { location.href = new URL(ARCHIVOS[app.so], location.href).href; });
+      } else if (res[0] > cargada + 90000) {
+        mostrar("Actualización disponible", "Hay cambios nuevos en Tesis.", "Descargar actualización", actualizar);
+        if (avisada !== res[0]) { avisada = res[0]; if (d.hidden) notificar(); }
+      } else if (manual) mostrar("Todo al día", "Ya tienes la última versión.");
+    }).catch(function () { if (manual) mostrar("Sin conexión", "No se pudo comprobar. Intenta más tarde."); });
+  }
+
+  var caja = d.querySelector(".menu-actions");
+  if (caja) {
+    var b = d.createElement("button");
+    b.type = "button"; b.className = "btn btn-line"; b.textContent = "Buscar actualizaciones";
+    b.addEventListener("click", function () {
+      var m = d.getElementById("menu"); if (m && m.open) m.close();
+      if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
+      buscar(true);
+    });
+    caja.appendChild(b);
+  }
+  setTimeout(buscar, 4000);
+  setInterval(buscar, 5 * 60 * 1000);
+  d.addEventListener("visibilitychange", function () { if (!d.hidden) buscar(); });
+})();

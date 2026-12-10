@@ -63,3 +63,10 @@ html[data-tema="oscuro"] #tema .i-luna{display:none}
   .masc-img{width:84px}.masc.mini{opacity:0;visibility:hidden}.masc-glo{max-width:180px;margin-bottom:34px}
 }
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.masc{transition:none}}
+
+/* Aviso de actualización */
+.act{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:78px;width:min(520px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;border-radius:14px;background:#0F1E3A;color:#fff;border:1px solid #B8893B;box-shadow:0 24px 50px -16px rgba(0,0,0,.6);font:400 .92rem/1.4 "Jost",sans-serif;animation:po-sube .5s ease both}
+.act div{flex:1}.act b{display:block;font-size:1rem}.act span{color:#cdd6e8}
+.act-si{border:0;border-radius:9px;padding:10px 14px;background:#E6CF9C;color:#0F1E3A;font:600 .9rem "Jost",sans-serif;cursor:pointer}
+.act-no{border:0;background:none;color:#cdd6e8;font-size:1.4rem;cursor:pointer}
+.act [hidden]{display:none}

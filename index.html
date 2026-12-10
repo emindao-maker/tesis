@@ -1041,7 +1041,6 @@ html:has(.cz-dlg[open]){overflow:hidden}
 @media (max-width:860px){.video-3{grid-template-columns:1fr}.video-frame.wide{max-width:none}}
 </style>
 <link rel="stylesheet" href="book.css">
-<link rel="stylesheet" href="directorio.css">
 <link rel="stylesheet" href="moderno.css">
 <link rel="stylesheet" href="oscuro.css"></head>
 <body>
@@ -1095,7 +1094,6 @@ html:has(.cz-dlg[open]){overflow:hidden}
     <button class="btn btn-ico" type="button" id="tema" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro u oscuro"><svg class="i-luna" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg><svg class="i-sol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.600 17.600 19 19M19 5l-1.400 1.400M6.400 17.600 5 19"/></svg></button>
     <button class="btn btn-ico" type="button" id="instalar" aria-label="Instalar la aplicación de Tesis" title="Instalar app"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 20h14"/></svg><span>Instalar app</span></button>
     <button class="btn btn-menu" type="button" aria-haspopup="dialog" aria-controls="menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Índice</span></button>
-    <button class="btn btn-dir" type="button" data-dir-abrir aria-haspopup="dialog" aria-controls="dir-dlg" title="Directorio de Abogados del Ecuador"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M4.5 7l-3 7a3.2 3.2 0 0 0 6 0ZM19.5 7l-3 7a3.2 3.2 0 0 0 6 0Z"/></svg><span class="lg">Directorio de Abogados</span><span class="sm">Directorio</span></button>
     <a class="btn btn-aula" href="https://tesis.gnomio.com" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-cap"/></svg><span class="lg">Aula virtual</span><span class="sm">Aula</span></a>
 
 
@@ -1111,7 +1109,6 @@ html:has(.cz-dlg[open]){overflow:hidden}
   <div class="menu-head"><b id="menu-t">Índice</b><button class="trd-close" type="button" data-cerrar-menu aria-label="Cerrar índice">×</button></div>
   <nav aria-label="Secciones de la página">
     <ol class="menu-toc">
-          <li><a href="#directorio" data-dir-abrir><span>Directorio de Abogados</span></a></li>
           <li><a href="#servicios"><span>Servicios</span></a></li>
           <li><a href="#video"><span>Servicios académicos en video</span></a></li>
           <li><a href="#proceso"><span>Cómo trabajamos</span></a></li>
@@ -1130,7 +1127,6 @@ html:has(.cz-dlg[open]){overflow:hidden}
         </ol>
   </nav>
   <div class="menu-actions">
-    <button class="btn btn-dir" type="button" data-dir-abrir aria-haspopup="dialog" aria-controls="dir-dlg"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M4.5 7l-3 7a3.2 3.2 0 0 0 6 0ZM19.5 7l-3 7a3.2 3.2 0 0 0 6 0Z"/></svg>Directorio de Abogados</button>
     <a class="btn btn-aula" href="https://tesis.gnomio.com" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-cap"/></svg>Entrar al aula virtual</a>
     <a class="btn btn-wa" href="https://wa.me/593985568519?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20asesor%C3%ADa%20de%20Tesis." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
   </div>
@@ -1891,21 +1887,6 @@ html:has(.cz-dlg[open]){overflow:hidden}
   <button class="close" type="button" id="viewer-close" aria-label="Cerrar">×</button>
 </dialog>
 
-<dialog class="dir-dlg" id="dir-dlg" aria-labelledby="dir-titulo">
-  <div class="dir-shell">
-    <header class="dir-top">
-      <button class="dir-home" type="button" id="dir-inicio" aria-label="Ir al inicio del directorio">
-        <i class="dir-logo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M4.5 7l-3 7a3.2 3.2 0 0 0 6 0ZM19.5 7l-3 7a3.2 3.2 0 0 0 6 0Z"/></svg></i>
-        <span><small>Tesis presenta</small><b id="dir-titulo"><span class="dir-t-l">Directorio de Abogados Ecuador</span><span class="dir-t-s">Directorio</span></b></span>
-      </button>
-      <div class="dir-top-actions">
-        <div id="dir-cuenta"></div>
-        <button class="dir-cerrar" type="button" id="dir-cerrar" aria-label="Cerrar el directorio">×</button>
-      </div>
-    </header>
-    <div class="dir-body" id="dir-body" tabindex="-1" aria-live="polite"></div>
-  </div>
-</dialog>
 
 <nav class="barra-movil" aria-label="Acciones rápidas">
   <a class="btn btn-primary" href="#contacto">Cotizar mi trabajo</a>
@@ -1953,9 +1934,6 @@ html:has(.cz-dlg[open]){overflow:hidden}
 <script src="escaneo.js"></script>
 <script src="trabajos.js"></script>
 <script src="resenas.js"></script>
-<script src="directorio-datos.js"></script>
-<script src="directorio-iconos.js"></script>
-<script src="directorio.js"></script>
 <dialog class="ins-dlg" id="ins-dlg" aria-labelledby="ins-t"><h2 id="ins-t">Instalar la app de Tesis</h2><p id="ins-txt"></p><form method="dialog"><button class="btn btn-primary">Entendido</button></form></dialog>
 <script src="moderno.js"></script>
 </body>
