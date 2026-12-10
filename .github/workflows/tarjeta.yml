@@ -1,0 +1,40 @@
+name: Actualizar tarjeta
+on:
+  push:
+    branches: [main]
+    paths: [index.html, logo.webp, tarjeta-generar.py, tarjeta-conejo.webp, .github/workflows/tarjeta.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: tarjeta
+  cancel-in-progress: false
+jobs:
+  tarjeta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.63.0 pillow==13.0.0.post1 numpy==2.5.3 qrcode==8.2 python-barcode==0.16.1
+      - run: playwright install --with-deps chromium
+      - run: npm install --no-save --ignore-scripts --prefix "$RUNNER_TEMP/f" @fontsource/montserrat@5.3.1 @fontsource/playfair-display@5.3.1
+      - run: FUENTES="$RUNNER_TEMP/f/node_modules/@fontsource" python tarjeta-generar.py
+      - name: Publicar si la tarjeta cambió
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- tarjeta-tesis-frente.jpg tarjeta-tesis-reverso.jpg tarjeta.html; then
+            echo "La tarjeta no cambió"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tarjeta-tesis-frente.jpg tarjeta-tesis-reverso.jpg tarjeta-vista.jpg tarjeta-tesis-imprenta.pdf tarjeta.html
+          git commit -m "Actualizar tarjeta automaticamente"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
