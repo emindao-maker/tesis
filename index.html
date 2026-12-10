@@ -1042,6 +1042,7 @@ html:has(.cz-dlg[open]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="book.css">
 <link rel="stylesheet" href="moderno.css">
+<link rel="stylesheet" href="compartir.css">
 <link rel="stylesheet" href="oscuro.css"></head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -1122,6 +1123,7 @@ html:has(.cz-dlg[open]){overflow:hidden}
           <li><a href="#trabajos"><span>Nuestros trabajos realizados</span></a></li>
           <li><a href="#comentarios"><span>Comentarios</span></a></li>
           <li><a href="#guias"><span>Guías gratuitas</span></a></li>
+          <li><a href="#tarjeta"><span>Comparte nuestra tarjeta</span></a></li>
           <li><a href="#preguntas"><span>Preguntas frecuentes</span></a></li>
           <li><a href="#contacto"><span>Contacto y cotización</span></a></li>
         </ol>
@@ -1690,6 +1692,25 @@ html:has(.cz-dlg[open]){overflow:hidden}
   </div>
 </section>
 
+<section class="block" id="tarjeta">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">Comparte</div>
+      <div><h2>Nuestra tarjeta</h2><p>Envíasela a un amigo que esté con su tesis.</p></div>
+    </div>
+    <div class="tj-caras">
+      <figure><img src="tarjeta-tesis-frente.jpg" width="1600" height="889" loading="lazy" alt="Tarjeta de Tesis, frente: asesoría académica e investigación, WhatsApp 098 556 8519 y 096 752 2953"><figcaption><a href="tarjeta-tesis-frente.jpg" download="Tarjeta Tesis frente.jpg">Descargar frente</a></figcaption></figure>
+      <figure><img src="tarjeta-tesis-reverso.jpg" width="1600" height="889" loading="lazy" alt="Tarjeta de Tesis, reverso: servicios, código QR y teléfonos"><figcaption><a href="tarjeta-tesis-reverso.jpg" download="Tarjeta Tesis reverso.jpg">Descargar reverso</a></figcaption></figure>
+    </div>
+    <div class="tj-botones">
+      <button class="btn tj-wa" type="button" data-compartir><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 13v6h14v-6"/></svg>Compartir con mis amigos</button>
+      <a class="btn tj-sec" href="https://wa.me/?text=Te%20comparto%20la%20tarjeta%20de%20Tesis%2C%20asesor%C3%ADa%20acad%C3%A9mica%3A%20https%3A%2F%2Femindao-maker.github.io%2Ftesis%2Ftarjeta.html" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>
+      <a class="btn tj-sec" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Femindao-maker.github.io%2Ftesis%2Ftarjeta.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+    </div>
+    <p class="tj-aviso" role="status" hidden></p>
+  </div>
+</section>
+
 <section class="block alt" id="preguntas">
   <div class="wrap">
     <div class="sec-head">
@@ -1936,5 +1957,6 @@ html:has(.cz-dlg[open]){overflow:hidden}
 <script src="resenas.js"></script>
 <dialog class="ins-dlg" id="ins-dlg" aria-labelledby="ins-t"><h2 id="ins-t">Instalar la app de Tesis</h2><p id="ins-txt"></p><form method="dialog"><button class="btn btn-primary">Entendido</button></form></dialog>
 <script src="moderno.js"></script>
+<script src="compartir.js"></script>
 </body>
 </html>

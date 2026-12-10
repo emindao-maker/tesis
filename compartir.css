@@ -1,0 +1,16 @@
+/* Tarjeta para compartir */
+.tj-caras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.tj-caras figure{margin:0;text-align:center}
+.tj-caras img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 18px 40px -18px rgba(15,30,58,.45),0 0 0 1px rgba(184,137,59,.25)}
+.tj-caras figcaption{margin-top:10px;font-size:.95rem}
+.tj-botones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+#tarjeta .tj-wa{background:#0F1E3A;color:#fff;border:1px solid #B8893B;cursor:pointer}
+#tarjeta .tj-sec{background:#fff;color:#0F1E3A;border:1px solid #B8893B}
+.tj-botones .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.tj-aviso{text-align:center;margin:14px 0 0}
+.tj-pagina{margin:0;background:#fff;color:#0F1E3A;font:400 1rem/1.5 system-ui,sans-serif}
+.tj-pagina main{max-width:980px;margin:0 auto;padding:32px 18px;text-align:center}
+.tj-pagina h1{font-size:1.4rem}
+.tj-pagina a{color:#0F1E3A}
+.tj-pagina .btn{border-radius:999px;padding:12px 20px;font:600 1rem/1 system-ui,sans-serif;text-decoration:none}
+@media (max-width:600px){.tj-botones{flex-direction:column}}
