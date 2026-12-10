@@ -1,4 +1,4 @@
-/* Chat "Asesor en línea · Arley Ortiz": lo que se escribe aquí se abre en WhatsApp */
+/* Chat "Asesor en línea": lo que se escribe aquí se abre en WhatsApp */
 (function () {
   var NUMERO = "593985568519";
   var chat = document.getElementById("ch");
@@ -79,7 +79,7 @@
 
   function saludar() {
     if (saludado) return; saludado = true;
-    escribe('<span class="ch-firma">Arley Ortiz · Asesor</span>' + texto("¡Hola! 👋 Soy Arley, asesor de Tesis."), 1100, true);
+    escribe('<span class="ch-firma">Asesor de Tesis</span>' + texto("¡Hola! 👋 Bienvenido a Tesis."), 1100, true);
     escribe(texto("Cuéntame qué necesitas: tesis, ensayo, proyecto, demanda o un curso del aula virtual. Escríbelo aquí y tu mensaje me llega directo a WhatsApp."), 1500, false)
       .then(function () { rapidas.hidden = false; abajo(); });
   }
@@ -156,7 +156,4 @@
     }, { passive: true });
   });
 
-  /* ---------- El chat se abre solo al iniciar la página ---------- */
-  function autoAbrir() { setTimeout(function () { if (!abierto) abrir(null, true); }, 1500); }
-  if (document.readyState === "complete") autoAbrir(); else window.addEventListener("load", autoAbrir);
 })();

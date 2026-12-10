@@ -6,6 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
 <script src="escudo.js"></script>
+<script src="tema-pre.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asesoría de tesis en Ecuador · Tesis, artículos científicos e investigación | Tesis</title>
 <meta name="description" content="Asesoría de tesis, proyectos de investigación, artículos científicos y ensayos con normas APA 7. Pregrado, maestría y doctorado, 100 % online en Ecuador, Colombia, Perú y México.">
@@ -19,7 +20,9 @@
 <meta property="og:locale" content="es_EC">
 <meta property="og:url" content="https://emindao-maker.github.io/tesis/">
 <meta property="og:image" content="https://emindao-maker.github.io/tesis/portada.webp">
-<link rel="apple-touch-icon" href="logo.webp">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F1E3A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1E3A'/%3E%3Cpolygon points='22,14 56,14 53,21 23,21' fill='%23fff'/%3E%3Cpolygon points='32,21 44,21 41,46 35,54' fill='%23fff'/%3E%3Cpolygon points='14,24 27,28 27,52 14,45' fill='%23C9A15A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -856,7 +859,7 @@ dialog.menu-dlg::backdrop{background:rgba(15,30,58,.32);backdrop-filter:blur(4px
   .cz.cz-js .cz-arrastre{display:none}
 }
 
-/* ===== Chat "Asesor en línea · Arley Ortiz" (estilo WhatsApp) ===== */
+/* ===== Chat "Asesor en línea" (estilo WhatsApp) ===== */
 .float-wa .ch-num{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#E53935;color:#fff;font:600 .78rem/22px "Jost",sans-serif;text-align:center;box-shadow:0 0 0 2px #fff;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .float-wa.ch-con-num .ch-num{transform:scale(1)}
 .float-wa.ch-abierto{animation:none}
@@ -1038,7 +1041,9 @@ html:has(.cz-dlg[open]){overflow:hidden}
 @media (max-width:860px){.video-3{grid-template-columns:1fr}.video-frame.wide{max-width:none}}
 </style>
 <link rel="stylesheet" href="book.css">
-<link rel="stylesheet" href="directorio.css"></head>
+<link rel="stylesheet" href="directorio.css">
+<link rel="stylesheet" href="moderno.css">
+<link rel="stylesheet" href="oscuro.css"></head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -1084,10 +1089,11 @@ html:has(.cz-dlg[open]){overflow:hidden}
       <a href="#comentarios">Comentarios</a>
       <a href="#guias">Guías</a>
       <a href="#preguntas">Preguntas</a>
-      <a href="#pagos">Pagos</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <div class="top-actions">
+    <button class="btn btn-ico" type="button" id="tema" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro u oscuro"><svg class="i-luna" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg><svg class="i-sol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.600 17.600 19 19M19 5l-1.400 1.400M6.400 17.600 5 19"/></svg></button>
+    <button class="btn btn-ico" type="button" id="instalar" aria-label="Instalar la aplicación de Tesis" title="Instalar app"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 20h14"/></svg><span>Instalar app</span></button>
     <button class="btn btn-menu" type="button" aria-haspopup="dialog" aria-controls="menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Índice</span></button>
     <button class="btn btn-dir" type="button" data-dir-abrir aria-haspopup="dialog" aria-controls="dir-dlg" title="Directorio de Abogados del Ecuador"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M4.5 7l-3 7a3.2 3.2 0 0 0 6 0ZM19.5 7l-3 7a3.2 3.2 0 0 0 6 0Z"/></svg><span class="lg">Directorio de Abogados</span><span class="sm">Directorio</span></button>
     <a class="btn btn-aula" href="https://tesis.gnomio.com" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-cap"/></svg><span class="lg">Aula virtual</span><span class="sm">Aula</span></a>
@@ -1120,7 +1126,6 @@ html:has(.cz-dlg[open]){overflow:hidden}
           <li><a href="#comentarios"><span>Comentarios</span></a></li>
           <li><a href="#guias"><span>Guías gratuitas</span></a></li>
           <li><a href="#preguntas"><span>Preguntas frecuentes</span></a></li>
-          <li><a href="#pagos"><span>Pagos</span></a></li>
           <li><a href="#contacto"><span>Contacto y cotización</span></a></li>
         </ol>
   </nav>
@@ -1132,51 +1137,21 @@ html:has(.cz-dlg[open]){overflow:hidden}
 </dialog>
 
 <main id="contenido">
-<section class="hero" id="inicio">
-  <div class="wrap hero-grid">
-    <article class="caratula" aria-labelledby="hero-t">
-      <img class="sello" src="logo.webp" width="800" height="800" alt="Logo de Tesis">
-      <p class="caratula-inst">Asesoría académica e investigación</p>
-      <span class="filete" aria-hidden="true"></span>
-      <h1 id="hero-t">Tu tesis, de la propuesta a la sustentación</h1>
-      <p class="hero-lead">Te acompañamos capítulo por capítulo, 100 % online, en pregrado, maestría y doctorado, con el formato que pide tu universidad.</p>
-      <div class="ctas">
-        <a class="btn btn-primary" href="#contacto">Pedir una cotización</a>
-        <a class="btn btn-line" href="#trabajos">Ver trabajos realizados</a>
-      </div>
-      <p class="caratula-pie">Quito, Ecuador<br>Atención en Colombia, Perú y México</p>
-    </article>
-
-    <div class="sheet indice">
-      <nav class="toc" aria-label="Índice">
-        <h3>Índice</h3>
-        <ol>
-          <li><a href="#servicios"><span>Servicios</span><i></i></a></li>
-          <li><a href="#video"><span>Servicios académicos en video</span><i></i></a></li>
-          <li><a href="#proceso"><span>Cómo trabajamos</span><i></i></a></li>
-          <li><a href="#niveles"><span>Niveles de estudio</span><i></i></a></li>
-          <li><a href="#carreras"><span>Carreras con las que trabajamos</span><i></i></a></li>
-          <li><a href="#compromiso"><span>Nuestro compromiso</span><i></i></a></li>
-          <li><a href="#campanas"><span>Publicidad</span><i></i></a></li>
-          <li><a href="#aula"><span>Aula virtual: cursos en línea</span><i></i></a></li>
-          <li><a href="#trabajos"><span>Nuestros trabajos realizados</span><i></i></a></li>
-          <li><a href="#comentarios"><span>Comentarios</span><i></i></a></li>
-          <li><a href="#preguntas"><span>Preguntas frecuentes</span><i></i></a></li>
-          <li><a href="#pagos"><span>Pagos</span><i></i></a></li>
-          <li><a href="#contacto"><span>Contacto y cotización</span><i></i></a></li>
-        </ol>
-      </nav>
+<section class="portada" id="inicio" aria-labelledby="hero-t">
+  <div class="po-texto">
+    <p class="po-kick">Asesoría académica e investigación</p>
+    <h1 id="hero-t">Tu tesis, de la propuesta a la sustentación</h1>
+    <p class="po-lead">Te acompañamos capítulo por capítulo, 100 % online, en pregrado, maestría y doctorado, con el formato que pide tu universidad.</p>
+    <div class="po-ctas">
+      <a class="btn po-btn" href="#contacto">Pedir una cotización</a>
+      <a class="btn po-btn2" href="#trabajos">Ver trabajos realizados</a>
     </div>
+    <p class="po-pie">Quito, Ecuador · Atención en Colombia, Perú y México</p>
   </div>
+  <figure class="po-foto"><img src="portada-conejo.webp" width="1672" height="941" alt="Conejo blanco estudiando Derecho en un aula universitaria, junto a dos estudiantes" fetchpriority="high"></figure>
 </section>
 
-<section class="banner" aria-label="Portada de Tesis">
-  <div class="wrap">
-    <figure><img src="portada-conejo.webp" width="1672" height="941" alt="Tesis: conejo blanco estudiando Derecho en un aula universitaria, junto a dos estudiantes."></figure>
-  </div>
-</section>
-
-<section class="block fundador" id="fundador" aria-labelledby="fund-t"><div class="wrap fund-grid"><figure class="fund-foto"><img src="fundador-conejo.webp" width="440" height="337" alt="Conejo blanco pensativo en un jardín" loading="lazy"></figure><div class="fund-txt"><p class="fund-kick">Quién está detrás de Tesis</p><h2 id="fund-t">Abogado Estalin Arley Minda Ortiz</h2><p class="fund-rol">Fundador de Tesis · Abogado</p><p>Tesis nació de la experiencia de su fundador en la investigación académica y la enseñanza. Hoy acompaña a estudiantes de pregrado, maestría y doctorado en Ecuador, Colombia, Perú y México, desde la propuesta hasta la sustentación.</p><p>Si quieres hablar directamente con él, escríbele por WhatsApp al 098 556 8519.</p><a class="btn btn-primary" href="#contacto">Hablar con el fundador</a></div></div></section>  <section class="intl" id="sedes" aria-labelledby="sedes-t">
+<section class="intl" id="sedes" aria-labelledby="sedes-t">
   <div class="wrap">
     <div class="intl-head">
       <svg aria-hidden="true"><use href="#i-globe"/></svg>
@@ -1297,7 +1272,7 @@ html:has(.cz-dlg[open]){overflow:hidden}
       <div class="ad-copy">
         <h3>No tienes que hacer tu tesis a solas</h3>
         <p>Nos escribes por WhatsApp, te cotizamos en minutos y, cuando haces tu pago, empezamos la redacción de tu tesis. Todo el proceso es 100 % online, del tema a la sustentación.</p>
-        <ul class="ad-list"><li>Cotización por WhatsApp</li><li>Tesis completa desde $500</li><li>Transferencia o PayPal</li><li>Acompañamiento 100 % online</li></ul>
+        <ul class="ad-list"><li>Cotización por WhatsApp</li><li>Tesis completa desde $500</li><li>Formas de pago por WhatsApp</li><li>Acompañamiento 100 % online</li></ul>
         <a class="btn btn-wa" href="https://wa.me/593985568519?text=Hola%2C%20vi%20el%20video%20de%20la%20redacci%C3%B3n%20de%20tesis%20y%20quiero%20cotizar%20mi%20tesis." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero cotizar mi tesis</a>
       </div>
     </div>
@@ -1727,7 +1702,7 @@ html:has(.cz-dlg[open]){overflow:hidden}
     </div>
     <div class="faq">
       <details><summary>¿Atienden fuera de Ecuador?</summary><p>Sí. Somos una empresa internacional con sedes en Ecuador, Colombia, Perú y México. El trabajo se coordina online, así que también atendemos a estudiantes de otros países.</p></details>
-      <details><summary>¿Cómo pago si estoy fuera de Ecuador?</summary><p>Con PayPal. Envías el valor de tu cotización en dólares a estalimm@gmail.com y nos mandas el comprobante por WhatsApp. PayPal hace la conversión desde tu moneda.</p></details>
+      <details><summary>¿Cómo pago si estoy fuera de Ecuador?</summary><p>Escríbenos por WhatsApp. Junto con la cotización te indicamos la forma de pago disponible para tu país.</p></details>
       <details><summary>¿Cuánto cuesta una asesoría de tesis?</summary><p>Depende del nivel, de cuánto avance ya tengas y del plazo. Escríbenos con esos datos y te enviamos una cotización sin compromiso.</p></details>
       <details><summary>¿Trabajan con el formato de mi universidad?</summary><p>Sí. Envíanos la guía o plantilla de tu carrera (UNEMI, UTEG, Central, Católica u otra) y seguimos esas indicaciones al pie de la letra.</p></details>
       <details><summary>¿Qué pasa si mi tutor pide correcciones?</summary><p>Las correcciones que pida tu tutor sobre las partes que trabajamos se atienden dentro del mismo proceso. Te avisamos al inicio qué incluye la cotización.</p></details>
@@ -1737,88 +1712,10 @@ html:has(.cz-dlg[open]){overflow:hidden}
   </div>
 </section>
 
-<section class="block" id="pagos">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="num">Capítulo 12</div>
-      <div>
-        <h2>Pagos</h2>
-        <p>Paga con tarjeta, por transferencia en Ecuador o con PayPal desde cualquier país. En todos los casos, envíanos el comprobante por WhatsApp para registrar tu pago y empezar con tu trabajo.</p>
-      </div>
-    </div>
-    <div class="pay">
-      <article class="pay-card" aria-labelledby="pay-card-t">
-        <h3 id="pay-card-t"><svg aria-hidden="true"><use href="#i-card"/></svg>Pago con tarjeta</h3>
-        <div class="card-art" aria-hidden="true">
-          <svg viewBox="0 0 340 214" class="card-svg">
-            <defs>
-              <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F3A8A"/><stop offset=".6" stop-color="#14286A"/><stop offset="1" stop-color="#0B1A4A"/></linearGradient>
-              <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D79B"/><stop offset="1" stop-color="#B8893B"/></linearGradient>
-            </defs>
-            <rect width="340" height="214" rx="18" fill="url(#cg)"/>
-            <circle cx="300" cy="-10" r="120" fill="#fff" opacity=".06"/>
-            <circle cx="-20" cy="230" r="110" fill="#fff" opacity=".05"/>
-            <rect x="28" y="70" width="46" height="36" rx="7" fill="url(#chip)"/>
-            <path d="M28 88h46 M51 70v36 M40 70v10 M62 96v10" stroke="#9C7430" stroke-width="1.4" fill="none"/>
-            <path d="M92 78a14 14 0 0 1 0 20 M100 72a22 22 0 0 1 0 32 M108 66a30 30 0 0 1 0 44" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>
-            <text x="28" y="146" fill="#fff" font-family="Jost, sans-serif" font-size="21" letter-spacing="3">•••• •••• •••• ••••</text>
-            <text x="28" y="184" fill="#C9D3EC" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.5">TITULAR</text>
-            <text x="28" y="200" fill="#fff" font-family="Jost, sans-serif" font-size="14" letter-spacing="1.5">PAGO SEGURO · TESIS</text>
-          </svg>
-          <img class="card-net" src="logos/visa.png" alt="" data-si-falla="quitar">
-        </div>
-        <p>Pago seguro con tarjeta de crédito o débito a través de Payphone. Escribes el valor acordado en tu cotización y confirmas con los datos de tu tarjeta.</p>
-        <ul class="brands" aria-label="Tarjetas aceptadas"><li><img src="logos/visa.png" alt="" data-si-falla="quitar">Visa</li><li><img src="logos/mastercard.png" alt="" data-si-falla="quitar">Mastercard</li><li>Diners Club</li><li>Discover</li></ul>
-        <a class="btn btn-wa" id="pay-card-btn" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-card"/></svg><span id="pay-card-label">Pagar con tarjeta</span></a>
-        <p class="pay-note" id="pay-card-note">Los datos de tu tarjeta se ingresan en la página de Payphone. Tesis no los ve ni los guarda.</p>
-      </article>
-      <article class="pay-card" aria-labelledby="pay-bank-t">
-        <h3 id="pay-bank-t"><svg aria-hidden="true"><use href="#i-bank"/></svg>Transferencia o depósito en Ecuador</h3>
-        <div class="pay-logo"><img src="logos/banco-pichincha.png" alt="Banco Pichincha" data-si-falla="quitar-padre"></div>
-        <dl class="bank">
-          <div><dt>Banco</dt><dd>Banco Pichincha</dd><span></span></div>
-          <div><dt>Tipo de cuenta</dt><dd>Ahorro transaccional</dd><span></span></div>
-          <div><dt>Número de cuenta</dt><dd id="acc-num">2203624495</dd><button class="copy" type="button" data-copy="acc-num">Copiar</button></div>
-          <div><dt>Titular</dt><dd id="acc-name">Minda Ortiz Estalin Arley</dd><button class="copy" type="button" data-copy="acc-name">Copiar</button></div>
-          <div><dt>Cédula</dt><dd id="acc-id">1004702088</dd><button class="copy" type="button" data-copy="acc-id">Copiar</button></div>
-        </dl>
-        <ol class="pay-steps">
-          <li>Transfiere el valor de tu cotización a esta cuenta.</li>
-          <li>Toma una captura del comprobante.</li>
-          <li>Envíala por WhatsApp con tu nombre y el servicio.</li>
-        </ol>
-        <a class="btn btn-line" href="https://wa.me/593985568519?text=Hola%2C%20te%20env%C3%ADo%20el%20comprobante%20de%20mi%20pago%20a%20Tesis." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar comprobante</a>
-      </article>
-      <article class="pay-card pay-intl" aria-labelledby="pay-pp-t">
-        <div class="pp-main">
-          <h3 id="pay-pp-t"><svg aria-hidden="true"><use href="#i-wallet"/></svg>PayPal · pagos internacionales</h3>
-          <div class="pay-logo"><img src="logos/paypal.png" alt="PayPal" data-si-falla="quitar-padre"></div>
-          <p>Para estudiantes de Colombia, Perú, México y cualquier otro país. Pagas en dólares desde tu cuenta PayPal o con tu tarjeta, y PayPal hace la conversión desde tu moneda.</p>
-          <dl class="bank">
-            <div><dt>Correo PayPal</dt><dd id="pp-mail">estalimm@gmail.com</dd><button class="copy" type="button" data-copy="pp-mail">Copiar</button></div>
-            <div><dt>Moneda</dt><dd>Dólares (USD)</dd><span></span></div>
-          </dl>
-        </div>
-        <div class="pp-side">
-          <ol class="pay-steps">
-            <li>Entra a PayPal y elige <b>Enviar dinero</b>.</li>
-            <li>Escribe el correo estalimm@gmail.com y el valor de tu cotización.</li>
-            <li>Envía la captura del pago por WhatsApp con tu nombre y el servicio.</li>
-          </ol>
-          <div class="pp-actions">
-            <a class="btn btn-pp" href="https://www.paypal.com/myaccount/transfer/homepage/pay" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wallet"/></svg>Pagar con PayPal</a>
-            <a class="btn btn-line" href="https://wa.me/593985568519?text=Hola%2C%20te%20env%C3%ADo%20el%20comprobante%20de%20mi%20pago%20por%20PayPal%20a%20Tesis." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar comprobante</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section class="block photo" id="contacto" style="--img:url(fondo-oficina.webp)">
   <div class="wrap">
     <div class="sec-head">
-      <div class="num">Capítulo 13</div>
+      <div class="num">Capítulo 12</div>
       <div>
         <h2>Contacto y cotización</h2>
         <p>Llena el formulario y se abrirá WhatsApp con tu mensaje listo para enviar. Respondemos con la cotización por el mismo chat.</p>
@@ -2019,15 +1916,15 @@ html:has(.cz-dlg[open]){overflow:hidden}
 </a>
 
 <div class="ch-aviso" id="ch-aviso" hidden>
-  <span class="ch-av" aria-hidden="true">AO<i></i></span>
-  <div><small>Asesor en línea</small><b>Arley Ortiz</b><p>¿Te ayudo con tu tesis o tu trabajo? Escríbeme aquí. 👋</p></div>
+  <span class="ch-av" aria-hidden="true">T<i></i></span>
+  <div><small>Asesor en línea</small><b>Tesis</b><p>¿Te ayudo con tu tesis o tu trabajo? Escríbeme aquí. 👋</p></div>
   <button class="ch-x" type="button" aria-label="Cerrar aviso">×</button>
 </div>
 
 <section class="ch" id="ch" role="dialog" aria-modal="false" aria-labelledby="ch-nombre" hidden>
   <div class="ch-top">
-    <span class="ch-av" aria-hidden="true">AO<i></i></span>
-    <div class="ch-quien"><b id="ch-nombre">Arley Ortiz</b><span class="ch-estado" id="ch-estado">en línea</span></div>
+    <span class="ch-av" aria-hidden="true">T<i></i></span>
+    <div class="ch-quien"><b id="ch-nombre">Asesor de Tesis</b><span class="ch-estado" id="ch-estado">en línea</span></div>
     <button type="button" id="ch-cerrar" aria-label="Cerrar chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="ch-cuerpo" id="ch-cuerpo" aria-live="polite">
@@ -2035,11 +1932,11 @@ html:has(.cz-dlg[open]){overflow:hidden}
     <div class="ch-aviso-seg">🔒 Lo que escribas aquí se abre en WhatsApp con el 098 556 8519. Esta página no guarda tus mensajes.</div>
   </div>
   <div class="ch-rapidas" id="ch-rapidas" hidden>
-    <button type="button" data-msj="Hola Arley, quiero cotizar mi tesis.">📘 Cotizar mi tesis</button>
-    <button type="button" data-msj="Hola Arley, necesito ayuda con un ensayo.">✍️ Un ensayo</button>
-    <button type="button" data-msj="Hola Arley, quiero inscribirme en un curso del aula virtual.">🎓 Cursos</button>
-    <button type="button" data-msj="Hola Arley, necesito redactar una demanda.">⚖️ Demanda</button>
-    <button type="button" data-msj="Hola Arley, ¿cuáles son las formas de pago?">💳 Formas de pago</button>
+    <button type="button" data-msj="Hola, quiero cotizar mi tesis.">📘 Cotizar mi tesis</button>
+    <button type="button" data-msj="Hola, necesito ayuda con un ensayo.">✍️ Un ensayo</button>
+    <button type="button" data-msj="Hola, quiero inscribirme en un curso del aula virtual.">🎓 Cursos</button>
+    <button type="button" data-msj="Hola, necesito redactar una demanda.">⚖️ Demanda</button>
+    <button type="button" data-msj="Hola, ¿cuáles son las formas de pago?">💳 Formas de pago</button>
   </div>
   <form class="ch-barra" id="ch-form">
     <label class="ch-caja"><span class="skip">Tu mensaje</span><textarea id="ch-texto" rows="1" maxlength="1000" placeholder="Escribe un mensaje"></textarea></label>
@@ -2059,5 +1956,7 @@ html:has(.cz-dlg[open]){overflow:hidden}
 <script src="directorio-datos.js"></script>
 <script src="directorio-iconos.js"></script>
 <script src="directorio.js"></script>
+<dialog class="ins-dlg" id="ins-dlg" aria-labelledby="ins-t"><h2 id="ins-t">Instalar la app de Tesis</h2><p id="ins-txt"></p><form method="dialog"><button class="btn btn-primary">Entendido</button></form></dialog>
+<script src="moderno.js"></script>
 </body>
 </html>

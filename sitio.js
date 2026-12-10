@@ -9,23 +9,6 @@
   document.querySelectorAll("img[data-si-falla]").forEach(quitarSiFalla);
 })();
 (function(){
-  /* Pago con tarjeta: pega aquí tu enlace de cobro abierto de Payphone */
-  var PAYPHONE_LINK = '';
-  var pb=document.getElementById('pay-card-btn');
-  if(PAYPHONE_LINK){ pb.href=PAYPHONE_LINK; }
-  else {
-    pb.href='https://wa.me/593985568519?text='+encodeURIComponent('Hola, quiero pagar con tarjeta. ¿Me envías el enlace de pago?');
-    document.getElementById('pay-card-label').textContent='Pedir enlace de pago con tarjeta';
-    document.getElementById('pay-card-note').textContent='Te enviamos por WhatsApp un enlace de Payphone con el valor de tu cotización. Los datos de tu tarjeta se ingresan en la página de Payphone; Tesis no los ve ni los guarda.';
-  }
-  document.querySelectorAll('.copy').forEach(function(b){
-    b.addEventListener('click',function(){
-      var el=document.getElementById(b.dataset.copy), txt=el.textContent.trim();
-      var done=function(){ b.textContent='Copiado'; b.classList.add('ok'); setTimeout(function(){b.textContent='Copiar'; b.classList.remove('ok');},1800); };
-      var fallback=function(){ var r=document.createRange(); r.selectNodeContents(el); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); try{ if(document.execCommand('copy')) done(); }catch(e){} };
-      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,fallback); } else { fallback(); }
-    });
-  });
   var dlg=document.getElementById('viewer'), vi=document.getElementById('viewer-img'), vc=document.getElementById('viewer-cap');
   document.querySelectorAll('.gallery button').forEach(function(b){
     b.addEventListener('click',function(){
