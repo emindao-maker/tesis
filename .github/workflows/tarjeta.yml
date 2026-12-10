@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install playwright==1.63.0 pillow==13.0.0.post1 numpy==2.5.3 qrcode==8.2 python-barcode==0.16.1
+      - run: pip install playwright==1.63.0 pillow==12.3.0 numpy==2.5.3 qrcode==8.2 python-barcode==0.16.1
       - run: playwright install --with-deps chromium
       - run: npm install --no-save --ignore-scripts --prefix "$RUNNER_TEMP/f" @fontsource/montserrat@5.3.1 @fontsource/playfair-display@5.3.1
       - run: FUENTES="$RUNNER_TEMP/f/node_modules/@fontsource" python tarjeta-generar.py
