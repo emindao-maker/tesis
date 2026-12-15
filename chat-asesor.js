@@ -79,7 +79,7 @@
 
   function saludar() {
     if (saludado) return; saludado = true;
-    escribe('<span class="ch-firma">Asesor de Tesis</span>' + texto("¡Hola! 👋 Bienvenido a Tesis."), 1100, true);
+    escribe('<span class="ch-firma">Asesor de Investigación Profesional</span>' + texto("¡Hola! 👋 Bienvenido a Investigación Profesional."), 1100, true);
     escribe(texto("Cuéntame qué necesitas: tesis, ensayo, proyecto, demanda o un curso del aula virtual. Escríbelo aquí y tu mensaje me llega directo a WhatsApp."), 1500, false)
       .then(function () { rapidas.hidden = false; abajo(); });
   }

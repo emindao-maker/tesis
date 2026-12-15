@@ -1,4 +1,4 @@
-/* Directorio de Abogados Ecuador · se abre dentro de la página de Tesis.
+/* Directorio de Abogados Ecuador · se abre dentro de la página de Investigación Profesional.
    Base de datos: Supabase (tablas abogados, calificaciones_abogados, dir_reportes).
    Todo el contenido se pinta con textContent (nunca con HTML de terceros). */
 (function () {
@@ -223,7 +223,7 @@
   window.addEventListener("hashchange", sincronizar);
 
   /* ---------- Piezas visuales ---------- */
-  var COLORES = ["#0F1E3A", "#1B2F57", "#7A5A1E", "#2E5B4A", "#5A2E4F", "#2F4F6F"];
+  var COLORES = ["#132949", "#2C5894", "#7A5A1E", "#2E5B4A", "#5A2E4F", "#2F4F6F"];
   function iniciales(n) {
     var p = String(n || "?").replace(/\b(abg|ab|dr|dra|lic|msc|phd)\.?\b/ig, "").trim().split(/\s+/);
     return ((p[0] || "?").charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : "")).toUpperCase();
@@ -419,7 +419,7 @@
 
   function pie() {
     var p = el("p", "dir-pie");
-    p.appendChild(document.createTextNode("El Directorio de Abogados Ecuador es una guía informativa de Tesis, sin vínculo con entidades públicas. No presta asesoría legal ni garantiza resultados; los datos y las opiniones son responsabilidad de quienes los publican. La insignia “Matrícula verificada” indica que se comprobó la matrícula del abogado. Consulta oficial del Foro de Abogados: "));
+    p.appendChild(document.createTextNode("El Directorio de Abogados Ecuador es una guía informativa de Investigación Profesional, sin vínculo con entidades públicas. No presta asesoría legal ni garantiza resultados; los datos y las opiniones son responsabilidad de quienes los publican. La insignia “Matrícula verificada” indica que se comprobó la matrícula del abogado. Consulta oficial del Foro de Abogados: "));
     var a = el("a", null, "funcionjudicial.gob.ec", { href: "https://www.funcionjudicial.gob.ec", target: "_blank", rel: "noopener noreferrer" });
     p.appendChild(a); p.appendChild(document.createTextNode("."));
     return p;

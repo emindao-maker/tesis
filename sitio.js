@@ -1,4 +1,4 @@
-/* Funciones generales de la página de Tesis (antes estaban dentro del HTML) */
+/* Funciones generales de la página de Investigación Profesional (antes estaban dentro del HTML) */
 (function () {
   /* Imágenes opcionales: si un logo no carga, se quita sin dejar un hueco */
   function quitarSiFalla(img) {

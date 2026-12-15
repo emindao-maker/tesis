@@ -1,4 +1,4 @@
-:root{--ink:#0F1E3A;--gold:#B8893B;--bg:#FAFAFB;--text:#1E2636;--muted:#5A6478;--line:#E4E7EE;--soft:#F3F0E8;color-scheme:light}
+:root{--ink:#132949;--gold:#05B1D3;--bg:#FAFAFB;--text:#1E2636;--muted:#5A6478;--line:#E4E7EE;--soft:#F3F0E8;color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.7 "Literata",Georgia,serif}

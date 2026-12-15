@@ -4,7 +4,7 @@
   if (!boton) return;
   var aviso = document.querySelector(".tj-aviso");
   var enlace = new URL("tarjeta.html", location.href.split("#")[0].split("?")[0]).href;
-  var texto = "Te comparto la tarjeta de Tesis, asesoría académica e investigación: " + enlace;
+  var texto = "Te comparto la tarjeta de Investigación Profesional, asesoría académica e investigación: " + enlace;
   var archivos = null;
   function preparar() {
     if (archivos || !navigator.canShare) return;
@@ -25,7 +25,7 @@
   } else preparar();
   boton.addEventListener("click", function () {
     if (!navigator.share) return copiar();
-    var datos = listos && navigator.canShare({ files: listos }) ? { files: listos, text: texto } : { title: "Tesis", text: texto };
+    var datos = listos && navigator.canShare({ files: listos }) ? { files: listos, text: texto } : { title: "Investigación Profesional", text: texto };
     navigator.share(datos).catch(function (e) { if (e.name !== "AbortError") copiar(); });
   });
 })();

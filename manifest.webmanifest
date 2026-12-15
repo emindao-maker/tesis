@@ -1,14 +1,14 @@
 {
   "id": "/tesis/",
-  "name": "Tesis · Asesoría académica",
-  "short_name": "Tesis",
+  "name": "Investigación Profesional · Asesoría académica",
+  "short_name": "Investigación",
   "description": "Asesoría de tesis e investigación, 100 % online.",
   "lang": "es-EC",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0F1E3A",
-  "theme_color": "#0F1E3A",
+  "background_color": "#132949",
+  "theme_color": "#132949",
   "icons": [
     {"src": "icono-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icono-512.png", "sizes": "512x512", "type": "image/png"},

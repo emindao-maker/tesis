@@ -1,4 +1,4 @@
-/* Tesis · modo oscuro, instalación como app, aparición suave y mascota */
+/* Investigación Profesional · modo oscuro, instalación como app, aparición suave */
 (function () {
   "use strict";
   var d = document, root = d.documentElement;
@@ -11,7 +11,7 @@
     var t = root.getAttribute("data-tema") === "oscuro" ? "claro" : "oscuro";
     root.setAttribute("data-tema", t);
     try { localStorage.setItem("tesis-tema", t); } catch (e) {}
-    if (meta) meta.setAttribute("content", t === "oscuro" ? "#0B1220" : "#0F1E3A");
+    if (meta) meta.setAttribute("content", t === "oscuro" ? "#0B1220" : "#132949");
   });
 
   /* ---------- Instalar como aplicación ---------- */
@@ -48,29 +48,6 @@
     });
   } else root.classList.remove("js");
 
-  /* ---------- Mascota: saluda y señala WhatsApp ---------- */
-  var chat = d.getElementById("ch");
-  var wa = d.querySelector(".float-wa");
-  var m = d.createElement("div");
-  m.className = "masc";
-  m.innerHTML = '<button class="masc-img" type="button" aria-label="Abrir el chat de Tesis"><img src="mascota.webp" width="293" height="440" alt=""></button>' +
-    '<div class="masc-glo"><button class="masc-x" type="button" aria-label="Cerrar saludo">×</button><span></span></div>';
-  d.body.appendChild(m);
-  var movil = window.matchMedia && matchMedia("(max-width:760px)").matches;
-  m.querySelector("span").innerHTML = movil ? "¡Hola! 👋 Toca <b>WhatsApp</b> aquí abajo 👇" : "¡Hola! 👋 Escríbenos por WhatsApp <b>👉</b>";
-  var reloj;
-  function achicar() { m.classList.add("mini"); if (wa) wa.classList.remove("senalado"); }
-  function saludar() { m.classList.add("on"); m.classList.remove("mini"); if (wa) wa.classList.add("senalado"); clearTimeout(reloj); reloj = setTimeout(achicar, movil ? 5000 : 9000); }
-  setTimeout(saludar, 1400);
-  m.querySelector(".masc-x").addEventListener("click", achicar);
-  m.querySelector(".masc-img").addEventListener("click", function () {
-    var b = d.querySelector(movil ? ".barra-movil [data-chat]" : ".float-wa");
-    if (b) b.click();
-  });
-  if (chat && window.MutationObserver) new MutationObserver(function () {
-    d.body.classList.toggle("chat-abierto", !chat.hidden);
-    if (!chat.hidden) achicar();
-  }).observe(chat, { attributes: true, attributeFilter: ["hidden"] });
 })();
 
 /* ---------- Actualizaciones: avisa cuando la página publicada es más nueva ---------- */
@@ -114,7 +91,7 @@
   function notificar() {
     if (!("Notification" in window) || Notification.permission !== "granted" || !navigator.serviceWorker) return;
     navigator.serviceWorker.ready.then(function (r) {
-      r.showNotification("Tesis: actualización disponible", { body: "Toca para descargar la versión nueva.", icon: "icono-192.png", tag: "tesis-act" });
+      r.showNotification("Investigación Profesional: actualización disponible", { body: "Toca para descargar la versión nueva.", icon: "icono-192.png", tag: "tesis-act" });
     }).catch(function () {});
   }
   function buscar(manual) {
@@ -126,7 +103,7 @@
       if (app && res[1] && res[1][app.so] > app.v) {
         mostrar("Nueva versión de la aplicación", "Descárgala e instálala sobre la actual.", "Descargar", function () { location.href = new URL(ARCHIVOS[app.so], location.href).href; });
       } else if (res[0] > cargada + 90000) {
-        mostrar("Actualización disponible", "Hay cambios nuevos en Tesis.", "Descargar actualización", actualizar);
+        mostrar("Actualización disponible", "Hay cambios nuevos en Investigación Profesional.", "Descargar actualización", actualizar);
         if (avisada !== res[0]) { avisada = res[0]; if (d.hidden) notificar(); }
       } else if (manual) mostrar("Todo al día", "Ya tienes la última versión.");
     }).catch(function () { if (manual) mostrar("Sin conexión", "No se pudo comprobar. Intenta más tarde."); });

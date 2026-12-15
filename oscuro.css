@@ -1,11 +1,11 @@
 /* Tema oscuro (generado a partir de los estilos claros, con ajustes al final) */
-html[data-tema="oscuro"]{color-scheme:dark;--ink:#E9EEF8;--ink-2:#C3CEE6;--paper:#151F34;--bg:#0B1220;--glass:rgba(23,34,58,.74);--glass-strong:rgba(23,34,58,.9);--line:#26334F;--line-2:#33425F;--text:#D5DCEB;--muted:#9EABC6;--gold-text:#E6CF9C;--shadow:0 18px 40px -26px rgba(0,0,0,.8)}
+html[data-tema="oscuro"]{color-scheme:dark;--ink:#E9EEF8;--ink-2:#C3CEE6;--paper:#151F34;--bg:#0B1220;--glass:rgba(23,34,58,.74);--glass-strong:rgba(23,34,58,.9);--line:#26334F;--line-2:#33425F;--text:#D5DCEB;--muted:#9EABC6;--gold-text:#9BDFEC;--shadow:0 18px 40px -26px rgba(0,0,0,.8)}
 html[data-tema="oscuro"] .btn-line:hover{background:#2B4A86}
 html[data-tema="oscuro"] .logo-badge{background:rgba(21,31,52,1)}
 html[data-tema="oscuro"] .banner figure{background:rgba(21,31,52,1)}
 html[data-tema="oscuro"] dialog.viewer .close{background:rgba(21,31,52,1);color:rgba(233,238,248,1)}
 html[data-tema="oscuro"] .backdrop{background:linear-gradient(180deg,rgba(16,25,43,0.93),rgba(16,25,43,0.9)),
-  url(fondo-estudio-conejo.webp) center/cover no-repeat}
+  url(fondo-estudio.webp) center/cover no-repeat}
 html[data-tema="oscuro"] header.top{background:rgba(21,31,52,0.72);border-bottom:1px solid rgba(148,163,196,0.16)}
 html[data-tema="oscuro"] body::before{background:rgba(21,31,52,1)}
 html[data-tema="oscuro"] .hero::after{background:linear-gradient(100deg,rgba(21,31,52,0.97) 0%,rgba(21,31,52,0.9) 42%,rgba(21,31,52,0.55) 70%,rgba(21,31,52,0.4) 100%),
@@ -69,7 +69,7 @@ html[data-tema="oscuro"] .btn-aula{background:#2B4A86}
 html[data-tema="oscuro"] .aula-cursos li{border:1px solid rgba(148,163,196,0.19)}
 html[data-tema="oscuro"] .aula-pasos li{background:rgba(21,31,52,0.75);border:1px solid rgba(148,163,196,0.19)}
 html[data-tema="oscuro"] .aula-pasos li::before{background:rgba(21,31,52,1)}
-html[data-tema="oscuro"] .backdrop{background:linear-gradient(180deg,rgba(16,25,43,0.95),rgba(16,25,43,0.95)),url(fondo-estudio-conejo.webp) center/cover no-repeat}
+html[data-tema="oscuro"] .backdrop{background:linear-gradient(180deg,rgba(16,25,43,0.95),rgba(16,25,43,0.95)),url(fondo-estudio.webp) center/cover no-repeat}
 html[data-tema="oscuro"] .btn-primary{background:#2B4A86}
 html[data-tema="oscuro"] .btn-primary:hover{background:#2B4A86}
 html[data-tema="oscuro"] header.top{background:rgba(21,31,52,0.86)}
@@ -80,7 +80,7 @@ html[data-tema="oscuro"] .photo::after{background:linear-gradient(180deg,rgba(21
 html[data-tema="oscuro"] .barra-movil{background:rgba(21,31,52,0.94)}
 }
 html[data-tema="oscuro"] .cz::before{background-image:radial-gradient(rgba(21,31,52,0.09) 1px,transparent 1px)}
-html[data-tema="oscuro"] .cz h2 em{background:linear-gradient(100deg,rgba(16,25,43,1) 0%,rgba(21,31,52,1) 20%,#F2C46B 40%,#B8893B 60%,rgba(16,25,43,1) 80%,rgba(21,31,52,1) 100%)}
+html[data-tema="oscuro"] .cz h2 em{background:linear-gradient(100deg,rgba(16,25,43,1) 0%,rgba(21,31,52,1) 20%,#F2C46B 40%,#05B1D3 60%,rgba(16,25,43,1) 80%,rgba(21,31,52,1) 100%)}
 html[data-tema="oscuro"] .cz h2 em::after{background:linear-gradient(90deg,transparent,#F2C46B,rgba(21,31,52,1),#F2C46B,transparent)}
 html[data-tema="oscuro"] .cz-cta::after{background:linear-gradient(100deg,transparent,rgba(21,31,52,0.55),transparent)}
 html[data-tema="oscuro"] .cz-b{background:rgba(16,25,43,1)}
@@ -132,12 +132,12 @@ html[data-tema="oscuro"] .dir-mat-b{background:rgba(21,31,52,1)}
 html[data-tema="oscuro"] .dir-mat-ic{background:rgba(16,25,43,1)}
 html[data-tema="oscuro"] .dir-como-i{background:rgba(16,25,43,1)}
 
-html[data-tema="oscuro"] .btn-primary{background:#E6CF9C;border-color:#E6CF9C;color:#0F1E3A}
+html[data-tema="oscuro"] .btn-primary{background:#9BDFEC;border-color:#9BDFEC;color:#132949}
 html[data-tema="oscuro"] .photo::after{background:linear-gradient(180deg,rgba(11,18,32,.93),rgba(11,18,32,.88) 50%,rgba(11,18,32,.95))}
 html[data-tema="oscuro"] .backdrop{background:#0B1220}
 html[data-tema="oscuro"] body{background:#0B1220!important}
 html[data-tema="oscuro"] body::before{background:#0B1220!important}
 html[data-tema="oscuro"] footer::before{opacity:.06}
 html[data-tema="oscuro"] .portada h1{color:#fff}
-html[data-tema="oscuro"] .area-img svg [stroke="#0F1E3A"]{stroke:#E9EEF8}
-html[data-tema="oscuro"] .area-img svg [fill="#0F1E3A"]{fill:#E9EEF8}
+html[data-tema="oscuro"] .area-img svg [stroke="#132949"]{stroke:#E9EEF8}
+html[data-tema="oscuro"] .area-img svg [fill="#132949"]{fill:#E9EEF8}

@@ -2,7 +2,7 @@ name: Actualizar tarjeta
 on:
   push:
     branches: [main]
-    paths: [index.html, logo.webp, tarjeta-generar.py, tarjeta-conejo.webp, .github/workflows/tarjeta.yml]
+    paths: [index.html, logo.webp, tarjeta-generar.py, tarjeta-foto.webp, .github/workflows/tarjeta.yml]
   workflow_dispatch:
 permissions:
   contents: write

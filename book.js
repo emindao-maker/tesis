@@ -1,4 +1,4 @@
-/* Tesis · la página web como un libro: portada que se abre, índice y páginas. */
+/* Investigación Profesional · la página web como un libro: portada que se abre, índice y páginas. */
 (function () {
   "use strict";
   var d = document, root = d.documentElement, main = d.getElementById("contenido");
@@ -51,7 +51,7 @@
 
   (function () {
     var w = mk("div", "ix-wrap");
-    w.appendChild(mk("p", "ix-kick", "Tesis · Asesoría académica e investigación"));
+    w.appendChild(mk("p", "ix-kick", "Investigación Profesional · Asesoría académica e investigación"));
     var h = mk("h2", "ix-t", "Índice"); h.id = "indice-t";
     w.appendChild(h);
     w.appendChild(mk("span", "ix-filete"));
@@ -209,7 +209,7 @@
   }
 
   var ov = mk("div"); ov.id = "lb-portada";
-  ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Portada del libro de Tesis");
+  ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Portada del libro de Investigación Profesional");
   var esc = mk("div", "lb-esc"), libro = mk("div", "lb-libro");
   var hojas = mk("div", "lb-hojas");
   hojas.appendChild(mk("b", "", "Índice"));
@@ -220,7 +220,7 @@
   logo.addEventListener("error", function () { if (logo.parentNode) logo.parentNode.removeChild(logo); });
   med.appendChild(logo);
   fr.appendChild(med);
-  fr.appendChild(mk("span", "lb-tit", "Tesis"));
+  fr.appendChild(mk("span", "lb-tit", "Investigación Profesional"));
   fr.appendChild(mk("span", "lb-fil"));
   fr.appendChild(mk("span", "lb-sub", "Asesoría académica e investigación"));
   fr.appendChild(mk("span", "lb-pie", "Quito · Ecuador"));
