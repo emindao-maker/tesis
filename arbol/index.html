@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Árbol de regalos</title>
+<meta name="description" content="Déjame un regalo con un mensaje en mi árbol de Navidad. Se abre el 25 de diciembre.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#26358A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://aenbhxfelijfruuzgtkb.supabase.co; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Déjame un regalo en mi árbol de Navidad">
+<meta property="og:description" content="Escribe un mensaje, ponle stickers y envuélvelo. Se abre el 25 de diciembre.">
+<meta property="og:image" content="https://emindao-maker.github.io/tesis/arbol/vista.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="titulo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="arbol.css">
+</head>
+<body>
+<svg id="defs" width="0" height="0" aria-hidden="true"></svg>
+<div id="dueno" hidden>
+  <strong>Este es tu árbol</strong>
+  <button type="button" data-ir="compartir">Compartir</button>
+  <button type="button" data-ir="ajustes">Ajustes</button>
+</div>
+<main>
+  <header>
+    <h1 id="titulo">Árbol de regalos</h1>
+    <p id="bajada"></p>
+    <div class="acciones">
+      <button type="button" class="principal" id="btnDejar">Dejar un regalo</button>
+      <button type="button" class="dinero" id="btnDinero" hidden>Regalo en $</button>
+    </div>
+    <p id="cuenta" role="status"></p>
+  </header>
+  <section class="escena" aria-label="Árbol con los regalos">
+    <div class="tela"><canvas id="tela" width="10" height="10"></canvas><div id="luces" aria-hidden="true"></div></div>
+    <div id="pila"></div>
+  </section>
+</main>
+<footer>
+  <div class="faja" aria-hidden="true"></div>
+  <div class="pie">
+    <h2>¿Quieres tu propio árbol?</h2>
+    <p>Se crea con un clic, es gratis y no pide registro. Si tienes un QR de cobro, también puedes agregarlo.</p>
+    <button type="button" class="crear" id="btnCrear">Crear mi árbol</button>
+    <a id="irMio" hidden>Ir al árbol que ya creé</a>
+  </div>
+</footer>
+
+<dialog id="dRegalo" aria-labelledby="hRegalo">
+  <div class="hoja">
+    <div class="cab"><h2 id="hRegalo">Escribe tu tarjeta</h2><button type="button" class="cerrar" aria-label="Cerrar">×</button></div>
+    <div id="p1">
+      <div class="tarjeta" id="tarjeta">
+        <textarea id="mensaje" maxlength="400" placeholder="Escribe aquí tu mensaje" aria-label="Mensaje"></textarea>
+        <svg class="trazos" id="trazos" viewBox="0 0 1000 1150" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="pegados" id="pegados"></div>
+      </div>
+      <div class="modos" role="group" aria-label="Herramientas">
+        <button type="button" data-modo="stickers" aria-pressed="true">Stickers</button>
+        <button type="button" data-modo="dibujar" aria-pressed="false">Dibujar</button>
+      </div>
+      <div id="tStickers">
+        <div class="ajuste" id="ajuste" hidden><button type="button" data-s="mas">Agrandar</button><button type="button" data-s="menos">Achicar</button><button type="button" data-s="girar">Girar</button><button type="button" data-s="quitar">Quitar</button></div>
+        <div class="bandeja" id="bandeja"></div>
+      </div>
+      <div id="tDibujar" hidden><div class="lapices" id="lapices"></div></div>
+      <p class="aviso" id="av1" role="alert"></p>
+      <button type="button" class="principal ancho" id="btnEnvolver">Envolver</button>
+    </div>
+    <div id="p2" hidden>
+      <div class="muestra" id="muestra"></div>
+      <fieldset><legend>Caja</legend><div class="ops cajas" id="oForma"></div></fieldset>
+      <fieldset><legend>Papel</legend><div class="ops" id="oPapel"></div></fieldset>
+      <fieldset><legend>Lazo</legend><div class="ops" id="oLazo"></div></fieldset>
+      <label class="campo">De parte de <input id="de" maxlength="40" autocomplete="name" placeholder="Tu nombre (opcional)"></label>
+      <label class="marca" id="marcaDinero" hidden><input type="checkbox" id="dinero"> <span>También le envío un regalo en $</span></label>
+      <p class="nota" id="notaPriv"></p>
+      <p class="aviso" id="av2" role="alert"></p>
+      <div class="dos"><button type="button" class="suave" id="btnVolver">Volver</button><button type="button" class="principal" id="btnEnviar">Dejar el regalo</button></div>
+    </div>
+    <div id="p3" hidden class="centro">
+      <div class="muestra" id="muestra3"></div>
+      <p id="listoTxt"></p>
+      <button type="button" class="principal ancho" id="btnListo">Ver el árbol</button>
+      <button type="button" class="dinero ancho" id="btnDinero3" hidden>Enviar el regalo en $</button>
+      <button type="button" class="suave ancho" id="btnCrear3">Crear mi árbol</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dDinero" aria-labelledby="hDinero">
+  <div class="hoja centro">
+    <div class="cab"><h2 id="hDinero">Regalo en $</h2><button type="button" class="cerrar" aria-label="Cerrar">×</button></div>
+    <img id="qrImg" alt="Código QR para enviar dinero">
+    <p id="qrNota"></p>
+    <a class="principal ancho" id="qrAbrir" hidden rel="noopener noreferrer" target="_blank">Abrir en Deuna</a>
+    <a class="suave ancho" id="qrGuardar" download="qr-regalo.png">Guardar el QR</a>
+    <p class="nota">Antes de confirmar, revisa que el nombre que muestra tu banco sea el correcto. El dinero va directo a esa cuenta: esta página no cobra ni recibe pagos.</p>
+  </div>
+</dialog>
+
+<dialog id="dAbrir" aria-labelledby="hAbrir">
+  <div class="hoja centro">
+    <div class="cab"><h2 id="hAbrir"></h2><button type="button" class="cerrar" aria-label="Cerrar">×</button></div>
+    <div id="abrirCuerpo"></div>
+    <p class="aviso" id="avAbrir" role="alert"></p>
+    <button type="button" class="texto" id="btnQuitar">Quitar este regalo</button>
+  </div>
+</dialog>
+
+<dialog id="dAjustes" aria-labelledby="hAjustes">
+  <div class="hoja">
+    <div class="cab"><h2 id="hAjustes">Ajustes de tu árbol</h2><button type="button" class="cerrar" aria-label="Cerrar">×</button></div>
+    <label class="campo">Tu nombre <input id="aNombre" autofocus maxlength="30" autocomplete="given-name" placeholder="Como te conocen"></label>
+    <div class="campo"><span>QR para regalos en $ (opcional)</span>
+      <div class="qrcaja"><img id="aVista" alt="Tu código QR" hidden><div><label class="suave subir">Elegir imagen del QR<input type="file" id="aQr" accept="image/*"></label><button type="button" class="texto" id="aBorrar" hidden>Quitar el QR</button></div></div>
+      <small id="aQrAviso" role="status">Sirve el de Deuna, tu banco o cualquier billetera.</small>
+    </div>
+    <label class="campo" id="aNotaCampo" hidden>Nombre del titular de la cuenta <input id="aNota" maxlength="80" placeholder="Para que nadie se equivoque"></label>
+    <p class="aviso" id="avAj" role="alert"></p>
+    <button type="button" class="principal ancho" id="btnGuardar">Guardar</button>
+  </div>
+</dialog>
+
+<dialog id="dCompartir" aria-labelledby="hComp">
+  <div class="hoja">
+    <div class="cab"><h2 id="hComp">Comparte tu árbol</h2><button type="button" class="cerrar" aria-label="Cerrar">×</button></div>
+    <p>Quien abra este enlace puede dejarte un regalo.</p>
+    <input class="enlace" id="cPublico" readonly aria-label="Enlace para compartir">
+    <div class="dos"><a class="principal" id="cWa" target="_blank" rel="noopener noreferrer">WhatsApp</a><button type="button" class="suave" data-copia="cPublico">Copiar</button></div>
+    <div class="llave">
+      <h3>Tu enlace privado</h3>
+      <p>Con este enlace abres tus regalos el 25 desde cualquier teléfono. Guárdalo en un lugar seguro y no lo compartas: si lo pierdes, no se puede recuperar.</p>
+      <input class="enlace" id="cPrivado" readonly aria-label="Enlace privado">
+      <button type="button" class="suave ancho" data-copia="cPrivado">Copiar enlace privado</button>
+    </div>
+  </div>
+</dialog>
+<div id="globo" role="status"></div>
+<script src="dibujos.js"></script>
+<script src="arbol.js"></script>
+</body>
+</html>
