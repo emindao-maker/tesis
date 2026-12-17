@@ -29,18 +29,20 @@
   /* Escena */
   $("defs").innerHTML = defsPapeles();
   var plan, pintadas = 0, marcha;
-  function escena(animar) {
+  function escena(animar, pausa) {
     var cv = $("tela"), caja = cv.parentNode, H = caja.clientHeight, W = Math.min(document.querySelector(".escena").clientWidth + (innerWidth < 900 ? 32 : 0), 900), dpr = Math.min(devicePixelRatio || 1, 2.5);
     cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
     var c = cv.getContext("2d"); c.scale(dpr, dpr); pintarFondo(c, W, H);
     var k = H / 890; c.translate(W / 2 - 400 * k, 0); c.scale(k, k);
     plan = planArbol(); pintadas = 0; cancelAnimationFrame(marcha);
     if (!animar) { plan.forEach(function (p) { p(c); }); luces(); return; }
-    var t0 = performance.now(), dur = 1900;
-    (function paso(t) { var q = Math.max(1, Math.min(plan.length, Math.ceil(plan.length * (t - t0) / dur))); while (pintadas < q) plan[pintadas++](c); if (pintadas < plan.length) marcha = requestAnimationFrame(paso); else luces(); })(t0);
+    var t0 = performance.now() + (pausa || 0), dur = 1900;
+    (function paso(t) { var q = Math.max(0, Math.min(plan.length, Math.ceil(plan.length * (t - t0) / dur))); while (pintadas < q) plan[pintadas++](c); if (pintadas < plan.length) marcha = requestAnimationFrame(paso); else luces(); })(t0);
   }
   function luces() { if ($("luces").childElementCount) return; LUCES.forEach(function (l, i) { var e = document.createElement("i"); e.style.left = l[0] / 8 + "%"; e.style.top = l[1] / 8.9 + "%"; e.style.animationDelay = -(i * 1.37 % 4.5) + "s"; $("luces").appendChild(e); }); }
-  escena(!quieto);
+  var intro = $("intro"), espera = 0;
+  if (recien) intro.remove(); else { espera = 2000; var quitaIntro = function () { intro.remove(); }; intro.addEventListener("animationend", function (e) { if (e.target === intro) quitaIntro(); }); setTimeout(quitaIntro, 4000); }
+  escena(!quieto, espera);
   var anchoPrev = innerWidth, rT; addEventListener("resize", function () { if (innerWidth === anchoPrev) return; anchoPrev = innerWidth; clearTimeout(rT); rT = setTimeout(function () { escena(false); }, 200); });
 
   /* Datos del árbol */

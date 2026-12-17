@@ -102,9 +102,15 @@ fieldset{border:0;padding:0;margin:10px 0 0}legend{font-weight:600;padding:0 0 5
 .caja{width:210px;margin:6px auto 14px;border:0;background:none;padding:0;display:block;line-height:0}.caja svg{width:100%;overflow:visible}
 .caja .tapa{transition:transform .6s cubic-bezier(.3,1.2,.5,1),opacity .6s}.caja.ya .tapa{transform:translate(30px,-70px) rotate(28deg);opacity:0}
 .sale{animation:sale .6s cubic-bezier(.25,1.2,.4,1) both}@keyframes sale{from{transform:translateY(90px) scale(.35);opacity:0}}
+#intro{position:fixed;inset:0;z-index:50;background:#fff;display:grid;place-items:center;animation:subir .75s 1.9s cubic-bezier(.65,0,.3,1) forwards}
+#intro img{width:min(66vw,340px,52svh);height:auto;animation:llegar .7s cubic-bezier(.2,.9,.3,1) both}
+#intro .faja{position:absolute;left:0;right:0;top:100%}
+@keyframes llegar{from{opacity:0;transform:scale(.88)}}
+@keyframes subir{to{transform:translateY(calc(-100% - 50px));visibility:hidden}}
 @media(min-width:900px){
  main{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;text-align:left;gap:30px;padding:20px 32px 0}
  #bajada{margin-left:0;font-size:1.3rem;max-width:26ch}.acciones{justify-content:flex-start;margin-top:26px}
  .tela{width:min(100%,600px,78svh)}#tela{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}#pila{--g:92px;margin-top:calc(min(600px,78svh)*-.12)}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#luces i{opacity:.8;transform:scale(1.8)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#luces i{opacity:.8;transform:scale(1.8)}#intro{animation:ocultar 0s 1.9s forwards!important}}
+@keyframes ocultar{to{visibility:hidden}}
