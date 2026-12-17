@@ -18,7 +18,7 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="preload" href="titulo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="logo-tesis.webp" as="image">
-<link rel="stylesheet" href="arbol.css?v=6">
+<link rel="stylesheet" href="arbol.css?v=7">
 </head>
 <body>
 <div id="intro"><img src="logo-tesis.webp" alt="Tesis"><div class="faja" aria-hidden="true"></div></div>
@@ -166,10 +166,10 @@
 <dialog id="dMaquina" aria-labelledby="hMaq">
   <div class="hoja">
     <div class="cab"><h2 id="hMaq">La máquina de Estalin</h2><button type="button" class="cerrar" aria-label="Cerrar">×</button></div>
-    <p class="mQue">Apuesta en qué va a caer la luz y toca Girar. Es gratis.</p>
-    <div class="marco"><div id="mTablero"><div class="centro5"><span>Monedas</span><strong id="mMon">20</strong><p id="mDice" role="status">Elige tus frutas.</p></div></div></div>
-    <div id="mApuestas" role="group" aria-label="Apuestas"></div>
-    <div class="dos"><button type="button" class="suave" id="mBorrar">Borrar</button><button type="button" class="principal" id="mGirar">Girar</button></div>
+    <p class="mQue">Elige una sola fruta y toca Girar. Cada jugada cuesta una moneda de juego.</p>
+    <div class="marco"><div id="mTablero"><div class="centro5"><span>Monedas</span><strong id="mMon">20</strong><p id="mDice" role="status">Elige una fruta.</p></div></div></div>
+    <div id="mApuestas" role="group" aria-label="Elige una fruta"></div>
+    <button type="button" class="principal ancho" id="mGirar">Girar</button>
     <button type="button" class="dinero ancho" id="mMio" hidden>Ver mi premio</button>
     <p class="nota" id="mReglas"></p>
     <p class="nota">Las monedas son de juego y no valen dinero.</p>
@@ -182,10 +182,10 @@
 </dialog>
 <button type="button" id="sonido" aria-pressed="true" aria-label="Música y sonidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500V14.500H7L12.500 19V5L7 9.500Z" fill="currentColor"/><path class="ondas" d="M15.500 9C17 10.500 17 13.500 15.500 15M18 6.500C21 9.500 21 14.500 18 17.500"/><path class="mudo" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button>
 <div id="globo" role="status"></div>
-<script src="dibujos.js?v=6"></script>
-<script src="sonidos.js?v=6"></script>
-<script src="fuegos.js?v=6"></script>
-<script src="maquina.js?v=6"></script>
-<script src="arbol.js?v=6"></script>
+<script src="dibujos.js?v=7"></script>
+<script src="sonidos.js?v=7"></script>
+<script src="fuegos.js?v=7"></script>
+<script src="maquina.js?v=7"></script>
+<script src="arbol.js?v=7"></script>
 </body>
 </html>

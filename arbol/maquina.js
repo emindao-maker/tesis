@@ -17,10 +17,9 @@
   function svg(k) { return '<svg viewBox="0 0 64 64" aria-hidden="true">' + F[k][2] + "</svg>"; }
   function lee(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function guarda(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
-  var mon = parseInt(lee("arbol:monedas"), 10), ap = {}, ocupado = false, celdas = [], luz = 8, M, quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, mi = Math.random() * MSJ.length | 0;
+  var mon = parseInt(lee("arbol:monedas"), 10), sel = "", ocupado = false, celdas = [], luz = 8, M, quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, mi = Math.random() * MSJ.length | 0;
   if (!(mon >= 0 && mon < 1e6)) mon = 20;
-  LLAVES.forEach(function (k) { ap[k] = 0; });
-  function total() { return LLAVES.reduce(function (a, k) { return a + ap[k]; }, 0); }
+
 
   /* Mueble pequeño que se para en el césped */
   window.maquinaSVG = function () {
@@ -30,33 +29,32 @@
   };
 
   function pinta() {
-    $("mMon").textContent = mon; LLAVES.forEach(function (k) { $("ap-" + k).textContent = ap[k]; $("ap-" + k).parentNode.classList.toggle("con", ap[k] > 0); });
-    $("mGirar").disabled = ocupado || !total(); $("mBorrar").disabled = ocupado || !total();
+    $("mMon").textContent = mon; LLAVES.forEach(function (k) { $("ap-" + k).setAttribute("aria-pressed", k === sel); $("ap-" + k).disabled = ocupado; });
+    $("mGirar").disabled = ocupado || !sel;
   }
   function prende(n) { celdas.forEach(function (e, i) { var d = (n - i + 16) % 16; e.className = "celda" + (i === n ? " luz" : ocupado && d === 1 ? " c1" : ocupado && d === 2 ? " c2" : ""); }); }
   function reglas() {
-    $("mReglas").textContent = M.premio ? "Premio mayor: un trabajo de investigación gratis de Tesis. Apuesta a la estrella: si la luz cae ahí, entras al sorteo en ese momento. Hay un solo premio, hasta el 6 de enero, y sale en promedio una de cada 1.000 jugadas. Cuentan tus primeras " + M.por_dia + " jugadas del día." : "El premio mayor ya no está disponible. Puedes seguir jugando por las monedas y los mensajes.";
+    $("mReglas").textContent = M.premio ? "Premio mayor: un trabajo de investigación gratis de Tesis. Apuesta a la estrella: si la luz cae ahí, entras al sorteo en ese momento. Hay un solo premio, hasta el 6 de enero, y sale en promedio una de cada 1.000 jugadas a la estrella. Cuentan tus primeras " + M.por_dia + " jugadas del día." : "El premio mayor ya no está disponible. Puedes seguir jugando por las monedas y los mensajes.";
   }
   function arma() {
     var t = $("mTablero"), pos = [[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [2, 5], [3, 5], [4, 5], [5, 5], [5, 4], [5, 3], [5, 2], [5, 1], [4, 1], [3, 1], [2, 1]];
     ORDEN.forEach(function (k, i) { var e = document.createElement("div"), p = pos[(i + 10) % 16]; e.className = "celda"; e.style.gridArea = p[0] + "/" + p[1]; e.innerHTML = svg(k); t.appendChild(e); celdas.push(e); });
     LLAVES.forEach(function (k) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "apuesta"; b.setAttribute("aria-label", "Apostar una moneda a " + F[k][0] + ", paga por " + F[k][1]); b.innerHTML = svg(k) + '<small>x' + F[k][1] + '</small><b id="ap-' + k + '">0</b>';
-      b.onclick = function () { if (ocupado) return; if (total() >= mon) { $("mDice").textContent = "Ya pusiste todas tus monedas. Toca Girar."; return; } if (ap[k] >= 9) return; ap[k]++; suena("moneda"); $("mDice").textContent = "Apuestas " + total() + (total() === 1 ? " moneda." : " monedas."); pinta(); }; $("mApuestas").appendChild(b);
+      var b = document.createElement("button"); b.type = "button"; b.className = "apuesta"; b.id = "ap-" + k; b.setAttribute("aria-label", F[k][0] + ", paga " + F[k][1] + " monedas"); b.innerHTML = svg(k) + "<small>x" + F[k][1] + "</small>";
+      b.onclick = function () { if (ocupado) return; sel = k; suena("moneda"); $("mDice").textContent = "Tu apuesta: " + F[k][0].toLowerCase() + "."; pinta(); }; $("mApuestas").appendChild(b);
     });
-    $("mBorrar").onclick = function () { LLAVES.forEach(function (k) { ap[k] = 0; }); $("mDice").textContent = "Elige tus frutas."; pinta(); };
     $("mGirar").onclick = gira; $("mSeguir").onclick = function () { $("mGana").hidden = true; $("mGirar").focus(); };
   }
   function gira() {
-    if (ocupado || !total()) return; if (total() > mon) { LLAVES.forEach(function (k) { ap[k] = 0; }); pinta(); $("mDice").textContent = "No te alcanza para repetir esa apuesta. Elige otra vez."; return; }
-    var puesto = total(); ocupado = true; mon -= puesto; pinta(); $("mDice").textContent = "Girando…";
-    M.rpc("arbol_jugar", { p_arbol: M.id, p_estrella: ap.estrella > 0 }).then(function (r) {
+    if (ocupado || !sel) return;
+    ocupado = true; mon--; pinta(); $("mDice").textContent = "Girando…";
+    M.rpc("arbol_jugar", { p_arbol: M.id, p_estrella: sel === "estrella" }).then(function (r) {
       var n = (r.celda | 0) % 16, pasos = 48 + (n - luz + 16) % 16, i = 0; if (quieto) { luz = n; return fin(r, n); }
       (function paso() { if (i >= pasos) return setTimeout(function () { fin(r, n); }, 260); luz = (luz + 1) % 16; i++; prende(luz); suena("tic"); var q = pasos - i; setTimeout(paso, i < 8 ? 130 - i * 11 : q > 16 ? 42 : 42 + Math.pow(1 - q / 16, 2) * 300); })();
-    }).catch(function (e) { ocupado = false; mon += puesto; $("mDice").textContent = e.message; pinta(); });
+    }).catch(function (e) { ocupado = false; mon++; $("mDice").textContent = e.message; pinta(); });
   }
   function fin(r, n) {
-    ocupado = false; prende(n); var k = ORDEN[n], g = ap[k] * F[k][1]; M.premio = !!r.premio; reglas(); celdas[n].classList.add("gano");
+    ocupado = false; prende(n); var k = ORDEN[n], g = k === sel ? F[k][1] : 0; M.premio = !!r.premio; reglas(); celdas[n].classList.add("gano");
     if (g) {
       mon += g; mi = (mi + 1) % MSJ.length; $("mDice").textContent = F[k][0] + ": ganaste " + g + " monedas."; $("mGanaT").textContent = "¡" + F[k][0] + "! Ganaste " + g + " monedas"; $("mGanaM").textContent = MSJ[mi]; $("mPremio").hidden = true; $("mFirma").hidden = false;
       if (r.codigo) { guarda("arbol:premio", r.codigo); premio(r.codigo); suena("premio"); } else suena("gana");
@@ -68,6 +66,6 @@
   function premio(c) { $("mGanaT").textContent = "¡Ganaste un trabajo de investigación gratis!"; $("mGanaM").textContent = "Escríbeme por WhatsApp con este código para reclamarlo. Guárdalo: vale una sola vez."; $("mPremio").hidden = false; $("mCodigo").textContent = c; $("mWa").href = "https://wa.me/593985568519?text=" + encodeURIComponent("Hola Estalin, gané el trabajo de investigación gratis en la máquina de tu árbol. Mi código es " + c); }
   window.abreMaquina = function (o) {
     M = o; if (!celdas.length) arma(); reglas(); prende(luz); pinta(); $("mGana").hidden = true; var c = lee("arbol:premio"); $("mMio").hidden = !c; if (c) $("mMio").onclick = function () { premio(c); $("mFirma").hidden = false; $("mGana").hidden = false; };
-    if (!total()) $("mDice").textContent = "Elige tus frutas."; $("dMaquina").showModal(); suena("moneda");
+    if (!sel) $("mDice").textContent = "Elige una fruta."; $("dMaquina").showModal(); suena("moneda");
   };
 })();

@@ -154,8 +154,8 @@ fieldset{border:0;padding:0;margin:10px 0 0}legend{font-weight:600;padding:0 0 5
 .centro5 strong{font:800 2.6rem/1.05 Inter,sans-serif;color:#FFC22E;font-variant-numeric:tabular-nums}.centro5 p{font-size:.95rem;min-height:3.6em;margin-top:4px}
 #mApuestas{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
 .apuesta{border:2px solid #3B5A9C;background:#1A3A7C;border-radius:9px;padding:5px 1px 4px;display:grid;justify-items:center;gap:1px;min-width:0;line-height:1.15}
-.apuesta svg{width:74%}.apuesta small{font-size:.8rem;color:#FFE39A}.apuesta b{font-variant-numeric:tabular-nums}
-.apuesta.con{border-color:#FFC22E;background:#2B57AE}.apuesta:active{transform:scale(.95)}
+.apuesta svg{width:74%}.apuesta small{font-size:.9rem;font-weight:600;color:#FFE39A}
+.apuesta[aria-pressed=true]{box-shadow:0 0 0 2px #FFC22E;border-color:#FFC22E;background:#2B57AE}.apuesta:active{transform:scale(.95)}
 #mGana{position:absolute;inset:0;z-index:5;background:rgba(8,18,42,.8);display:grid;place-items:center;padding:20px}
 #mGana>div{background:#fff;color:#14284F;border-radius:14px;padding:22px 20px;width:100%;max-width:340px;text-align:center;border-top:8px solid #E0B44C;animation:sale .45s cubic-bezier(.25,1.2,.4,1)}
 #mGana h3{font-size:1.4rem}#mGana p{margin-top:10px;font-size:1.15rem;line-height:1.4}#mGana .firma{font-weight:600;color:#2450A6}#mCodigo{display:block;font:800 1.5rem Inter,monospace;margin-top:12px;letter-spacing:.03em}
