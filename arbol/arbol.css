@@ -37,6 +37,14 @@ button:disabled{opacity:.6;cursor:wait}
 @keyframes caer{from{transform:translateY(-46vh) rotate(-9deg)}70%{transform:none}84%{transform:translateY(-8px)}}
 #pila .tiembla{animation:tiembla .45s}
 @keyframes tiembla{25%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}75%{transform:rotate(-3deg)}}
+#fuegos{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;z-index:30;pointer-events:none;background:rgba(9,13,48,0);transition:background .45s}
+#fuegos canvas{position:absolute;inset:0;width:100%;height:100%}
+#fuegos::backdrop{display:none}
+#fuegos.si{background:rgba(9,13,48,.58)}
+#pila .carga{animation:cargar .16s linear infinite}
+@keyframes cargar{25%{transform:translate(-2px,1px) rotate(-4deg)}75%{transform:translate(2px,-2px) rotate(4deg)}}
+#pila .roto{animation:romper .22s ease-out forwards}
+@keyframes romper{60%{transform:scale(1.5);opacity:1}to{transform:scale(1.9);opacity:0}}
 .faja{height:46px;background:#B3154F center/58px 46px repeat-x url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='46'%3E%3Cpath d='M0 0H58V5H0ZM0 41H58V46H0Z' fill='%23FFC13B'/%3E%3Cpath d='M0 5H58V8H0ZM0 38H58V41H0Z' fill='%2317215E'/%3E%3Cpath d='M29 10L42 23L29 36L16 23Z' fill='%23fff'/%3E%3Cpath d='M29 15L37 23L29 31L21 23Z' fill='%231E8C56'/%3E%3Cpath d='M29 19.500L32.500 23L29 26.500L25.500 23Z' fill='%23FFC13B'/%3E%3Cpath d='M0 13L10 23L0 33ZM58 13L48 23L58 33Z' fill='%2337CFC2'/%3E%3Cpath d='M0 18L5 23L0 28ZM58 18L53 23L58 28Z' fill='%2317215E'/%3E%3C/svg%3E")}
 .pie{background:var(--hondo);padding:30px 20px calc(34px + env(safe-area-inset-bottom));text-align:center;display:grid;justify-items:center;gap:10px}
 .pie h2{font-size:1.65rem}.pie p{max-width:42ch;color:#D5DDFB}.pie .crear{margin-top:8px}.pie a{color:#fff;padding:8px}
