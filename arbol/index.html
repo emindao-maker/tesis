@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#26358A">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://aenbhxfelijfruuzgtkb.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src https://aenbhxfelijfruuzgtkb.supabase.co; base-uri 'none'; form-action 'none'">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Déjame un regalo en mi árbol de Navidad">
 <meta property="og:description" content="Escribe un mensaje, ponle stickers y envuélvelo. Se abre el 25 de diciembre.">
@@ -18,7 +18,7 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="preload" href="titulo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="logo-tesis.webp" as="image">
-<link rel="stylesheet" href="arbol.css?v=3">
+<link rel="stylesheet" href="arbol.css?v=5">
 </head>
 <body>
 <div id="intro"><img src="logo-tesis.webp" alt="Tesis"><div class="faja" aria-hidden="true"></div></div>
@@ -28,7 +28,24 @@
   <button type="button" data-ir="compartir">Compartir</button>
   <button type="button" data-ir="ajustes">Ajustes</button>
 </div>
+<section id="rotulo" aria-label="Tesis, asesoría académica">
+  <div class="plancha">
+    <div class="medalla"><img src="logo-tesis.webp" alt="Tesis"></div>
+    <div class="letras">
+      <p class="ase" aria-label="Asesoría Académica"><i>A</i><i>s</i><i>e</i><i>s</i><i>o</i><i>r</i><i>í</i><i>a</i><i class="e"></i><i>A</i><i>c</i><i>a</i><i>d</i><i>é</i><i>m</i><i>i</i><i>c</i><i>a</i></p>
+      <p class="tes" aria-label="Tesis"><b>T</b><b>E</b><b>S</b><b>I</b><b>S</b></p>
+      <p class="inv"><span>Investigación</span></p>
+    </div>
+    <ul><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18L24 9L44 18L24 27ZM12 22V32C17 37 31 37 36 32V22M44 18V30"/></svg><span>Tesis y<br>proyectos</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5H29L38 14V43H11ZM18 18H30M18 26H31M18 34H27"/></svg><span>Ensayos y<br>artículos</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M30 30L43 43M14 22L20 16L26 22"/></svg><span>Investigaciones<br>académicas</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 9H38V43H10ZM17 9V5H31V9M16 26L22 32L32 20"/></svg><span>Exámenes de<br>admisión</span></li></ul>
+  </div>
+  <div class="azul">
+    <p><strong>Tu tesis, bien hecha.</strong> Tu título, más cerca.</p>
+    <div><a href="https://wa.me/593985568519" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500A9.500 9.500 0 0 0 3.800 16.800L2.500 21.500L7.300 20.200A9.500 9.500 0 1 0 12 2.500Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.300 7.300C7 8.500 7.600 11 9.800 13.400C12 15.700 14.700 16.700 16.200 15.500L16.600 14.300L14.200 13.100L13.200 14.100C12 13.600 10.800 12.400 10.300 11.200L11.200 10.200L10.100 7.700Z" fill="currentColor"/></svg>098 556 8519</a><a href="https://wa.me/593967522953" target="_blank" rel="noopener noreferrer">096 752 2953</a></div>
+  </div>
+  <div class="alero" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</section>
 <main>
+  <canvas id="cesped" width="10" height="10" aria-hidden="true"></canvas>
   <header>
     <h1 id="titulo">Árbol de regalos</h1>
     <p id="bajada"></p>
@@ -124,6 +141,8 @@
       <small id="aQrAviso" role="status">Sirve el de Deuna, tu banco o cualquier billetera.</small>
     </div>
     <label class="campo" id="aNotaCampo" hidden>Nombre del titular de la cuenta <input id="aNota" maxlength="80" placeholder="Para que nadie se equivoque"></label>
+    <label class="campo" id="aTodosCampo">Tu regalo para el público (opcional) <textarea id="aTodos" maxlength="400" rows="4" placeholder="Un mensaje que cualquiera pueda abrir bajo tu árbol"></textarea></label>
+    <div class="campo" id="aGanadores" hidden></div>
     <p class="aviso" id="avAj" role="alert"></p>
     <button type="button" class="principal ancho" id="btnGuardar">Guardar</button>
   </div>
@@ -143,9 +162,30 @@
     </div>
   </div>
 </dialog>
+
+<dialog id="dMaquina" aria-labelledby="hMaq">
+  <div class="hoja">
+    <div class="cab"><h2 id="hMaq">La máquina de Estalin</h2><button type="button" class="cerrar" aria-label="Cerrar">×</button></div>
+    <p class="mQue">Apuesta en qué va a caer la luz y toca Girar. Es gratis.</p>
+    <div class="marco"><div id="mTablero"><div class="centro5"><span>Monedas</span><strong id="mMon">20</strong><p id="mDice" role="status">Elige tus frutas.</p></div></div></div>
+    <div id="mApuestas" role="group" aria-label="Apuestas"></div>
+    <div class="dos"><button type="button" class="suave" id="mBorrar">Borrar</button><button type="button" class="principal" id="mGirar">Girar</button></div>
+    <button type="button" class="dinero ancho" id="mMio" hidden>Ver mi premio</button>
+    <p class="nota" id="mReglas"></p>
+    <p class="nota">Las monedas son de juego y no valen dinero.</p>
+  </div>
+  <div id="mGana" hidden role="alertdialog" aria-labelledby="mGanaT"><div>
+    <h3 id="mGanaT"></h3><p id="mGanaM"></p><p class="firma" id="mFirma">Feliz Navidad. Estalin</p>
+    <div id="mPremio" hidden><strong id="mCodigo"></strong><a class="principal ancho" id="mWa" target="_blank" rel="noopener noreferrer">Reclamar por WhatsApp</a></div>
+    <button type="button" class="suave ancho" id="mSeguir">Seguir jugando</button>
+  </div></div>
+</dialog>
+<button type="button" id="sonido" aria-pressed="true" aria-label="Música y sonidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500V14.500H7L12.500 19V5L7 9.500Z" fill="currentColor"/><path class="ondas" d="M15.500 9C17 10.500 17 13.500 15.500 15M18 6.500C21 9.500 21 14.500 18 17.500"/><path class="mudo" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button>
 <div id="globo" role="status"></div>
-<script src="dibujos.js?v=3"></script>
-<script src="fuegos.js?v=3"></script>
-<script src="arbol.js?v=3"></script>
+<script src="dibujos.js?v=5"></script>
+<script src="sonidos.js?v=5"></script>
+<script src="fuegos.js?v=5"></script>
+<script src="maquina.js?v=5"></script>
+<script src="arbol.js?v=5"></script>
 </body>
 </html>

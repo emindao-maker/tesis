@@ -18,7 +18,7 @@
   }
   function chispa(x, y, vx, vy, col, vida, g, roce, g2, tipo) { if (chispas.length < TOPE) chispas.push({ x: x, y: y, px: x, py: y, vx: vx, vy: vy, c: col, v: vida, t: 0, g: g, r: roce, w: g2, k: tipo || 0 }); }
   function estalla(x, y, tipo, col, f) {
-    var i, n, a, v, E = Math.min(W, 620) * .62 * (f || 1), otro = uno(TONOS);
+    suena(tipo === "traca" ? "traca" : "estallido"); var i, n, a, v, E = Math.min(W, 620) * .62 * (f || 1), otro = uno(TONOS);
     if (tipo === "peonia") for (i = 0, n = 92; i < n; i++) { a = R() * PI2; v = E * Math.sqrt(R()); chispa(x, y, Math.cos(a) * v, Math.sin(a) * v, i % 3 ? col : otro, .9 + R() * .6, 95, 1.9, 2.2); }
     else if (tipo === "sauce") for (i = 0, n = 76; i < n; i++) { a = R() * PI2; v = E * (.3 + R() * .62); chispa(x, y, Math.cos(a) * v, Math.sin(a) * v - 30, i % 5 ? "#FFC860" : "#FFF3C8", 1.7 + R() * .8, 135, 1.7, 1.7); }
     else if (tipo === "anillo") { var incl = .35 + R() * .6, gi = R() * 3; for (i = 0, n = 58; i < n; i++) { a = i / n * PI2; var ax = Math.cos(a) * E, ay = Math.sin(a) * E * incl; chispa(x, y, ax * Math.cos(gi) - ay * Math.sin(gi), ax * Math.sin(gi) + ay * Math.cos(gi), col, 1.15, 60, 1.8, 2.6); } for (i = 0; i < 26; i++) { a = R() * PI2; v = E * .34 * R(); chispa(x, y, Math.cos(a) * v, Math.sin(a) * v, otro, 1, 60, 1.8, 2.4); } }
@@ -30,7 +30,7 @@
   var TIPOS = ["peonia", "sauce", "anillo", "corazon", "palma", "traca", "estrella", "peonia", "sauce"];
   function cohete(x, y, tipo, meta) {
     var my = meta ? meta[1] : H * (.1 + R() * .34), mx = meta ? meta[0] : W * (.12 + R() * .76), d = .62 + R() * .28; my = Math.min(my, y - 60);
-    cohetes.push({ x0: x, y0: y, mx: mx, my: my, d: d, t: 0, x: x, y: y, c: uno(TONOS), k: tipo, o: (R() - .5) * 26 });
+    suena("cohete"); cohetes.push({ x0: x, y0: y, mx: mx, my: my, d: d, t: 0, x: x, y: y, c: uno(TONOS), k: tipo, o: (R() - .5) * 26 });
   }
   function papel(x, y, cols) { var a = -Math.PI / 2 + (R() - .5) * 2.7, v = 190 + R() * 470; papeles.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: uno(cols), g: R() * 6, vg: (R() - .5) * 15, f: R() * 6, w: 6 + R() * 8, h: 4 + R() * 6, t: 0, v: 1.9 + R() * .9 }); }
   function cuadro(ahora) {
@@ -70,6 +70,7 @@
     var dura = o.corto ? 2.1 : 4, n = o.corto ? 12 : 24, orden = TIPOS.slice().sort(function () { return R() - .5; });
     for (var i = 0; i < n; i++) (function (i) { tras(i === 0 ? .05 : dura * i / n + R() * .08, function () { var p = el.isConnected ? centro(el) : [W / 2, H * .8]; cohete(p[0], Math.min(p[1], H), orden[i % orden.length]); }); })(i);
     tras(dura + .45, function () {
+      suena("explosion");
       var p = el.isConnected ? centro(el) : [W / 2, H * .8], i; for (i = 0; i < 120; i++) papel(p[0], p[1], o.colores);
       estalla(p[0], p[1], "peonia", o.colores[0], .95); estalla(p[0], p[1], "traca", "#FFC13B", 1.1);
       [[.2, .2, "sauce"], [.8, .17, "palma"], [.5, .12, "corazon"], [.32, .36, "anillo"], [.7, .36, "peonia"]].forEach(function (m, j) { tras(.12 + j * .13, function () { estalla(W * m[0], H * m[1], m[2], uno(TONOS), 1.05); }); });

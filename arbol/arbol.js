@@ -34,12 +34,24 @@
     cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
     var c = cv.getContext("2d"); c.scale(dpr, dpr); pintarFondo(c, W, H);
     var k = H / 890; c.translate(W / 2 - 400 * k, 0); c.scale(k, k);
-    plan = planArbol(); pintadas = 0; cancelAnimationFrame(marcha);
+    plan = planArbol(); pintadas = 0; $("luces").classList.remove("si"); cancelAnimationFrame(marcha);
     if (!animar) { plan.forEach(function (p) { p(c); }); luces(); return; }
     var t0 = performance.now() + (pausa || 0), dur = 1900;
     (function paso(t) { var q = Math.max(0, Math.min(plan.length, Math.ceil(plan.length * (t - t0) / dur))); while (pintadas < q) plan[pintadas++](c); if (pintadas < plan.length) marcha = requestAnimationFrame(paso); else luces(); })(t0);
   }
-  function luces() { if ($("luces").childElementCount) return; LUCES.forEach(function (l, i) { var e = document.createElement("i"); e.style.left = l[0] / 8 + "%"; e.style.top = l[1] / 8.9 + "%"; e.style.animationDelay = -(i * 1.37 % 4.5) + "s"; $("luces").appendChild(e); }); }
+  function luces() {
+    var z = $("luces"), w = z.clientWidth, h = z.clientHeight, d = Math.min(devicePixelRatio || 1, 2), k = w / 920; z.textContent = "";
+    for (var n = 0; n <= CIRCUITOS; n++) { var l = document.createElement("canvas"), x = l.getContext("2d"); l.width = w * d; l.height = h * d; x.scale(d * k, d * k); x.translate(60, 60); if (n < CIRCUITOS) { l.style.animationDelay = -(n * .8) + "s"; pintarLuz(x, n); } else { l.className = "astro"; pintarEstrellaLuz(x); } z.appendChild(l); }
+    z.classList.add("si");
+  }
+  var cesW = 0, cesH = 0;
+  function cesped() {
+    var m = document.querySelector("main"), M = m.getBoundingClientRect(), t = $("tela").parentNode.getBoundingClientRect(), g = $("cesped"), an = document.documentElement.clientWidth, top = Math.round(t.top - M.top + t.height * .885), al = Math.round(M.height - top);
+    if (Math.abs(an - cesW) < 1 && Math.abs(al - cesH) < 1) { g.style.top = top + "px"; return; }
+    cesW = an; cesH = al; var d = Math.min(devicePixelRatio || 1, 2); g.width = an * d; g.height = al * d; g.style.cssText = "top:" + top + "px;left:" + -M.left + "px;width:" + an + "px;height:" + al + "px";
+    var c = g.getContext("2d"); c.scale(d, d); pintarCesped(c, an, al, t.left + t.width / 2, t.height * .115, t.width * .46);
+  }
+  if (window.ResizeObserver) new ResizeObserver(function () { cesped(); }).observe(document.querySelector("main")); else cesped();
   var intro = $("intro"), espera = 0;
   if (recien) intro.remove(); else { espera = 2000; var quitaIntro = function () { intro.remove(); }; intro.addEventListener("animationend", function (e) { if (e.target === intro) quitaIntro(); }); setTimeout(quitaIntro, 4000); }
   escena(!quieto, espera);
@@ -57,7 +69,7 @@
     $("btnDinero").hidden = !ver.hay_qr; $("dueno").hidden = !dueno; $("btnDejar").hidden = false;
     var ancho = innerWidth >= 900, n2 = r.length; $("pila").style.setProperty("--g", (ancho ? (n2 <= 6 ? 92 : n2 <= 16 ? 74 : 60) : (n2 <= 4 ? 86 : n2 <= 10 ? 70 : 57)) + "px");
     var vivos = {}; r.forEach(function (g) { vivos[g.id] = 1; });
-    Array.from($("pila").children).forEach(function (b) { if (!vivos[b.dataset.id]) { delete ids[b.dataset.id]; b.remove(); } });
+    Array.from($("pila").children).forEach(function (b) { if (b.dataset.id && !vivos[b.dataset.id]) { delete ids[b.dataset.id]; b.remove(); } });
     r.forEach(function (g) {
       if (ids[g.id]) return; ids[g.id] = 1;
       var b = document.createElement("button"); b.type = "button"; b.dataset.id = g.id; b.setAttribute("aria-label", "Un regalo"); b.innerHTML = regaloSVG(g.forma, g.papel, g.lazo);
@@ -67,11 +79,32 @@
     });
     primera = false;
   }
+  var extras = {};
+  function cargaExtras() {
+    return rpc("arbol_extras", { p_arbol: ID }).then(function (x) {
+      if (!x) return; extras = x; var p = $("pila"), r = $("regaloTodos"), m = $("maquina");
+      if (x.para_todos && !r) {
+        r = document.createElement("button"); r.type = "button"; r.id = "regaloTodos"; r.setAttribute("aria-label", "Regalo para ti, ábrelo"); r.innerHTML = regaloSVG(0, MIO ? 9 : 6, MIO ? 7 : 0) + "<span>Para ti, ábreme</span>"; r.onclick = abreTodos; p.insertBefore(r, p.firstChild);
+      } else if (!x.para_todos && r) r.remove();
+      if (x.maquina && !m) { m = document.createElement("button"); m.type = "button"; m.id = "maquina"; m.setAttribute("aria-label", "Jugar gratis en la máquina de frutas"); m.innerHTML = maquinaSVG(); m.onclick = function () { abreMaquina({ rpc: rpc, id: ID, premio: extras.premio, por_dia: extras.por_dia }); }; p.appendChild(m); document.documentElement.classList.add("conMaquina"); }
+    });
+  }
+  function abreTodos() {
+    var b = $("regaloTodos"), cols = ["#2B57AE", "#FFC22E", "#FFFFFF", "#7CC4FF"]; if (b.dataset.show) return; b.dataset.show = "1"; if (!quieto) b.classList.add("carga");
+    fuegos(b, { colores: cols, corto: true, suave: quieto, alExplotar: function () {
+      b.classList.remove("carga"); if (!quieto) b.classList.add("roto");
+      setTimeout(function () {
+        delete b.dataset.show; b.classList.remove("roto"); if (document.querySelector("dialog[open]")) return;
+        var t = tarjetaLeida({ mensaje: extras.para_todos, dibujo: [], stickers: [{ k: 12, x: 62, y: 86, r: -6, s: 1.1 }, { k: 4, x: 22, y: 80, r: 6, s: 1.15 }] }), c = $("abrirCuerpo"); c.textContent = ""; $("avAbrir").textContent = ""; $("btnQuitar").hidden = true; c.appendChild(t[0]); $("hAbrir").textContent = "De " + quien() + " para ti"; abre($("dAbrir")); ajusta(t[1]); suena("abrir");
+      }, quieto ? 0 : 1000);
+    } });
+  }
   function carga() {
     return rpc("arbol_ver", { p_arbol: ID }).then(function (j) { if (!j) throw new Error(ERR.sin_arbol); ver = j; pinta(); });
   }
   function fallo(e) { if (!ver.abre) { $("bajada").textContent = e.message; if (e.message === ERR.sin_arbol) { $("btnDejar").hidden = true; } } }
   carga().then(function () { if (recien) { $("hAjustes").textContent = "Tu árbol está listo"; ajustes(); } }, fallo);
+  cargaExtras().catch(function () { });
   setInterval(function () { if (!document.hidden) carga().catch(fallo); }, 40000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) carga().catch(fallo); });
   var mio = lee("arbol:mio"); if (mio && mio !== ID) { $("irMio").href = "?a=" + encodeURIComponent(mio); $("irMio").hidden = false; }
@@ -115,7 +148,7 @@
     b.onclick = function () {
       if (pegs.length >= 12) { $("av1").textContent = "Caben hasta 12 stickers en la tarjeta."; return; }
       var sitios = [[76, 80], [26, 82], [50, 66], [78, 52], [22, 56], [50, 86], [80, 22], [50, 44], [20, 30], [64, 34], [36, 72], [66, 70]];
-      var q = sitios[pegs.length]; pegs.push({ k: k, x: s.w ? num(q[0], 30, 70) : q[0], y: q[1], r: pegs.length % 2 ? -8 : 7, s: 1 }); sel = pegs.length - 1; $("av1").textContent = ""; pintaPegs();
+      var q = sitios[pegs.length]; pegs.push({ k: k, x: s.w ? num(q[0], 30, 70) : q[0], y: q[1], r: pegs.length % 2 ? -8 : 7, s: 1 }); sel = pegs.length - 1; $("av1").textContent = ""; pintaPegs(); suena("sticker");
     }; $("bandeja").appendChild(b);
   });
   $("ajuste").onclick = function (e) {
@@ -136,7 +169,7 @@
   });
 
   /* Envoltura */
-  function opciones(id, n, campo, dibuja, nombre) { for (var i = 0; i < n; i++) (function (i) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", nombre(i)); b.innerHTML = dibuja(i); b.onclick = function () { reg[campo] = i; envoltura(); }; $(id).appendChild(b); })(i); }
+  function opciones(id, n, campo, dibuja, nombre) { for (var i = 0; i < n; i++) (function (i) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", nombre(i)); b.innerHTML = dibuja(i); b.onclick = function () { reg[campo] = i; envoltura(); suena("papel"); }; $(id).appendChild(b); })(i); }
   opciones("oForma", 4, "forma", function (i) { return regaloSVG(i, 0, 0); }, function (i) { return FORMAS[i]; });
   opciones("oPapel", PAPELES.length, "papel", function (i) { return '<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="url(#pp' + i + ')"/></svg>'; }, function (i) { return PAPELES[i][0]; });
   opciones("oLazo", LAZOS.length, "lazo", function (i) { return '<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="' + LAZOS[i][1] + '"/><path d="M0 8H40M0 32H40" stroke="' + LAZOS[i][2] + '" stroke-width="2" stroke-dasharray="4 3"/></svg>'; }, function (i) { return LAZOS[i][0]; });
@@ -153,12 +186,12 @@
     $("marcaDinero").hidden = !ver.hay_qr; $("notaPriv").textContent = "Solo " + quien() + " podrá leer tu tarjeta" + (abierto ? "." : ", desde el " + fecha() + ".");
     paso(1); abre($("dRegalo"));
   };
-  $("btnEnvolver").onclick = function () { if (!$("mensaje").value.trim() && !pegs.length && !trazos.length) { $("av1").textContent = "Escribe un mensaje, pega un sticker o dibuja algo."; return; } marca(-1); envoltura(); paso(2); };
+  $("btnEnvolver").onclick = function () { if (!$("mensaje").value.trim() && !pegs.length && !trazos.length) { $("av1").textContent = "Escribe un mensaje, pega un sticker o dibuja algo."; return; } marca(-1); envoltura(); paso(2); suena("papel"); };
   $("btnVolver").onclick = function () { paso(1); };
   $("btnEnviar").onclick = function () {
     var b = this; b.disabled = true; b.textContent = "Dejando…"; $("av2").textContent = "";
     rpc("arbol_dejar", { p_arbol: ID, p_de: $("de").value, p_mensaje: $("mensaje").value, p_forma: reg.forma, p_papel: reg.papel, p_lazo: reg.lazo, p_stickers: pegs, p_dibujo: trazos, p_dinero: !$("marcaDinero").hidden && $("dinero").checked }).then(function () {
-      $("muestra3").innerHTML = regaloSVG(reg.forma, reg.papel, reg.lazo); $("listoTxt").textContent = "Tu regalo ya está bajo el árbol de " + quien() + "." + (abierto ? "" : " Se abre el " + fecha() + "."); $("btnDinero3").hidden = !ver.hay_qr; paso(3);
+      suena("dejar"); $("muestra3").innerHTML = regaloSVG(reg.forma, reg.papel, reg.lazo); $("listoTxt").textContent = "Tu regalo ya está bajo el árbol de " + quien() + "." + (abierto ? "" : " Se abre el " + fecha() + "."); $("btnDinero3").hidden = !ver.hay_qr; paso(3);
     }).catch(function (e) { $("av2").textContent = e.message; }).then(function () { b.disabled = false; b.textContent = "Dejar el regalo"; });
   };
   $("btnListo").onclick = function () { $("dRegalo").close(); };
@@ -197,12 +230,12 @@
     } });
   }
   function abreRegalo(g, cols) {
-    var c = $("abrirCuerpo"), caja = document.createElement("button"); c.textContent = ""; $("avAbrir").textContent = ""; caja.type = "button"; caja.className = "caja"; caja.innerHTML = regaloSVG(g.forma, g.papel, g.lazo); caja.setAttribute("aria-label", "Abrir el regalo"); c.appendChild(caja);
+    $("btnQuitar").hidden = false; var c = $("abrirCuerpo"), caja = document.createElement("button"); c.textContent = ""; $("avAbrir").textContent = ""; caja.type = "button"; caja.className = "caja"; caja.innerHTML = regaloSVG(g.forma, g.papel, g.lazo); caja.setAttribute("aria-label", "Abrir el regalo"); c.appendChild(caja);
     $("hAbrir").textContent = abierto ? "Tócalo para abrirlo" : "Se abre el " + fecha(); var q = $("btnQuitar"); q.textContent = "Quitar este regalo"; q.dataset.si = "";
     if (!abierto) caja.disabled = true, caja.style.opacity = 1;
     caja.onclick = function () {
       caja.disabled = true; rpc("arbol_abrir", { p_arbol: ID, p_clave: clave, p_id: g.id }).then(function (r) {
-        if (!r) throw new Error("Ese regalo ya no está."); caja.classList.add("ya"); if (!quieto) fuegosCaja(caja, cols);
+        if (!r) throw new Error("Ese regalo ya no está."); caja.classList.add("ya"); suena("abrir"); if (!quieto) fuegosCaja(caja, cols);
         setTimeout(function () { var t = tarjetaLeida(r); c.textContent = ""; c.appendChild(t[0]); ajusta(t[1]); $("hAbrir").textContent = r.de ? "De " + r.de : "Regalo sin firma"; if (r.dinero) { var p = document.createElement("p"); p.className = "nota"; p.textContent = "También dice que te envió un regalo en $. Revísalo en tu banco."; c.appendChild(p); } }, quieto ? 0 : 520);
       }).catch(function (e) { caja.disabled = false; $("avAbrir").textContent = e.message; });
     };
@@ -221,6 +254,8 @@
   function vistaQr(src) { $("aVista").hidden = $("aBorrar").hidden = $("aNotaCampo").hidden = !src; if (src) $("aVista").src = src; else $("aVista").removeAttribute("src"); }
   function ajustes() {
     qrNuevo = null; $("avAj").textContent = ""; $("aNombre").value = ver.nombre || ""; $("aNota").value = ""; vistaQr(""); abre($("dAjustes"));
+    $("aTodos").value = extras.para_todos || ""; $("aGanadores").hidden = true;
+    rpc("arbol_dueno", { p_arbol: ID, p_clave: clave }).then(function (d) { if (d.ganadores.length) { $("aGanadores").hidden = false; $("aGanadores").textContent = "Código ganador de la máquina: " + d.ganadores.map(function (g) { return g.codigo + " (" + new Date(g.creado).toLocaleDateString("es-EC", { day: "numeric", month: "long", timeZone: "America/Guayaquil" }) + ")"; }).join(", "); } }).catch(function () { });
     if (ver.hay_qr) rpc("arbol_qr", { p_arbol: ID }).then(function (q) { if (q && qrNuevo === null && QR_OK.test(q.qr)) { vistaQr(q.qr); $("aNota").value = q.nota; } }).catch(function () { });
   }
   $("aQr").onchange = function () {
@@ -237,12 +272,14 @@
     if (!$("aNombre").value.trim()) { $("avAj").textContent = "Escribe tu nombre para que sepan de quién es el árbol."; $("aNombre").focus(); return; }
     var b = this, d = { p_arbol: ID, p_clave: clave, p_nombre: $("aNombre").value, p_nota: $("aNotaCampo").hidden ? "" : $("aNota").value }; if (qrNuevo !== null) d.p_qr = qrNuevo;
     if (ver.hay_qr && qrNuevo === null && $("aNotaCampo").hidden) delete d.p_nota;
-    b.disabled = true; $("avAj").textContent = ""; rpc("arbol_ajustes", d).then(carga).then(function () { $("dAjustes").close(); if (recien) { recien = false; compartir(); } else globo("Cambios guardados."); }).catch(function (e) { $("avAj").textContent = e.message; }).then(function () { b.disabled = false; });
+    b.disabled = true; $("avAj").textContent = ""; rpc("arbol_ajustes", d).then(function () { if ($("aTodos").value.trim() !== (extras.para_todos || "")) return rpc("arbol_dueno", { p_arbol: ID, p_clave: clave, p_para_todos: $("aTodos").value }).then(cargaExtras); }).then(carga).then(function () { $("dAjustes").close(); if (recien) { recien = false; compartir(); } else globo("Cambios guardados."); }).catch(function (e) { $("avAj").textContent = e.message; }).then(function () { b.disabled = false; });
   };
   function compartir() {
     var pub = location.origin + location.pathname + (ID === "estalin" ? "" : "?a=" + ID); $("cPublico").value = pub; $("cPrivado").value = location.origin + location.pathname + "?a=" + ID + "#dueno=" + clave;
     $("cWa").href = "https://wa.me/?text=" + encodeURIComponent("Déjame un regalo en mi árbol de Navidad 🎄 " + pub); abre($("dCompartir"));
   }
+  function pintaSonido() { $("sonido").setAttribute("aria-pressed", Sonido.prendido()); }
+  $("sonido").onclick = function () { globo(Sonido.cambia() ? "Música y sonidos activados." : "Música y sonidos apagados."); pintaSonido(); }; pintaSonido();
   document.querySelectorAll("[data-ir]").forEach(function (b) { b.onclick = function () { if (b.dataset.ir === "ajustes") { $("hAjustes").textContent = "Ajustes de tu árbol"; ajustes(); } else compartir(); }; });
   document.querySelectorAll("[data-copia]").forEach(function (b) { b.onclick = function () { var i = $(b.dataset.copia); i.select(); copia(i.value, "Enlace copiado."); }; });
 })();
