@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Código QR</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#EEF2F7;color:#0B1F3F;line-height:1.45}
+main{max-width:480px;margin:auto;padding:28px 16px 40px}h1{font-size:1.55rem;line-height:1.2;margin-bottom:14px}h2{font-size:1.1rem}
+section{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;border-top:6px solid var(--k,#0B1F3F)}
+.f{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 0}.f small{display:block;color:#52607A;font-size:.85rem}
+.f b{font-size:1.05rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.g b{font-size:1.3rem;letter-spacing:.02em}
+button{font:600 .95rem inherit;font-family:inherit;min-height:44px;min-width:92px;padding:0 14px;border:1.5px solid #0B1F3F;background:#fff;color:#0B1F3F;border-radius:10px;cursor:pointer;flex:none}
+button:focus-visible{outline:3px solid #5B8DEF;outline-offset:2px}button.ok{background:#0B1F3F;color:#fff}#todo{width:100%;min-height:52px;background:#0B1F3F;color:#fff}
+</style></head><body><main id="m" aria-live="polite"><p>Cargando…</p></main>
+<script>
+const B="L4N734sQxp2gOZUYEgcaFnuv8ESeqc4MQrr298m/1wmFrnx4cmkitcC+EVqmd4m2g9NIZdn7em2KMye+jYw56IMtu3lMN44TJzGUgzm2btrdzZsq6612wfiIzJsUgtZ2VGWvfTlajajza2i8qbRkpbe7qs6LMdfuJMbimmoLw1JAZRPb5/LY5BzZLZimTwSSYTb2Gcyq2LOVKDjS7809yNjobAsSMv7Mxj7HMfySVwn76G8htxyCtsha8TBlRdqrZcrwmuMzbjvIhQ1MWNRwQDg58U+vGVSdwM55yfHXp4EBoZBSQWTh17YlgrOIHwfXUyZ72h9hOBHGnEOlgmOZSq8UT1RMFgPQpOdN/efOC4R8Nm7AmMEmZtl6h+qkPpr7mx/L1a1OUjNSmXDvH75oYg6gWvzcPlzbPquAASLXI1pB65REviF2NRjclh3tI3LbBa6PKIjlSCmzdMddO7FMw/rfv/zi93At3O19qxEM7dqZbVV1hYvv651brn/bAylUYjfmbS1rnhUzRHnrDTS8OGZhCVyf3BCExdEc2/jGOy4tHY9sj5Vb8QUGWAsEbzl3/nAKnThucPVhrp31xQ==",m=document.getElementById("m");
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+function boton(txt,val,et){const b=el("button",txt);b.type="button";if(et)b.setAttribute("aria-label","Copiar "+et);
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(val)}catch(_){const a=el("textarea",val);document.body.append(a);a.select();document.execCommand("copy");a.remove()}
+ b.textContent="Copiado";b.classList.add("ok");setTimeout(()=>{b.textContent=txt;b.classList.remove("ok")},1500)};return b}
+function fila(s,k,v,g){const f=el("div",null,"f"+(g?" g":"")),d=el("div");d.append(el("small",k),el("b",v));f.append(d,boton("Copiar",v,k));s.append(f)}
+async function abrir(){try{
+ const k=bytes(location.hash.slice(1).replace(/-/g,"+").replace(/_/g,"/")),r=bytes(B);
+ const c=await crypto.subtle.importKey("raw",k,"AES-GCM",false,["decrypt"]);
+ const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:r.slice(0,12)},c,r.slice(12))));
+ m.textContent="";m.append(el("h1","Cuentas de "+d.t));let t=[d.t,"Cédula: "+d.ci,"Correo: "+d.m,"Celular: "+d.c];
+ for(const b of d.b){const s=el("section");s.style.setProperty("--k",b.k);s.append(el("h2",b.n));t.push("",b.n);
+  for(const [a,n] of b.a){fila(s,a,n,1);t.push(a+": "+n)}if(b.s){fila(s,"Código SWIFT",b.s);t.push("SWIFT: "+b.s)}m.append(s)}
+ const s=el("section");s.append(el("h2","Datos del titular"));fila(s,"Nombre",d.t);fila(s,"Cédula",d.ci);fila(s,"Correo",d.m);fila(s,"Celular",d.c);m.append(s);
+ const b=boton("Copiar todos los datos",t.join("\n"));b.id="todo";m.append(b)
+}catch(_){m.textContent="";m.append(el("h1","Escanea el código QR"),el("p","Esta página solo muestra los datos cuando se abre desde el código QR."))}}
+addEventListener("hashchange",abrir);abrir();
+</script></body></html>
