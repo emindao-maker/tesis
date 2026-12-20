@@ -1,0 +1,4 @@
+.voz-ico{display:block;width:88px;height:88px;border-radius:20px;margin:26px 0 14px}
+.voz-ir{display:inline-block;margin:10px 0 6px;padding:13px 24px;border-radius:8px;background:#2c49c4;color:#fff;font-weight:500;text-decoration:none}
+.voz-ir:hover{background:#2139a0;color:#fff}
+.voz-ir:focus-visible{outline:3px solid #2c49c4;outline-offset:3px}

@@ -730,6 +730,8 @@ dialog.menu-dlg::backdrop{background:rgba(19,41,73,.32);backdrop-filter:blur(4px
 .menu-toc a:hover span{color:var(--gold-text)}
 .menu-actions{display:grid;gap:10px;padding:22px 22px 32px}
 .menu-actions .btn{justify-content:center}
+.btn-voz{background:#2c49c4;color:#fff}.btn-voz:hover{background:#2139a0;color:#fff}.btn-voz img{border-radius:6px}
+.voz-pie img{vertical-align:-4px;margin-right:5px;border-radius:4px}
 @media (prefers-reduced-motion:no-preference){dialog.menu-dlg[open]{animation:entra .28s cubic-bezier(.2,.7,.2,1)}@keyframes entra{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}}
 
 /* ---------- Barra de acciones en celular ---------- */
@@ -1132,6 +1134,7 @@ html:has(.cz-dlg[open]){overflow:hidden}
   </nav>
   <div class="menu-actions">
     <a class="btn btn-aula" href="https://tesis.gnomio.com" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-cap"/></svg>Entrar al aula virtual</a>
+    <a class="btn btn-voz" href="voz.html"><img src="voz-icono.png" alt="" width="24" height="24">Estudio de Voz (equipo)</a>
     <a class="btn btn-wa" href="https://wa.me/593985568519?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20asesor%C3%ADa%20de%20Tesis." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
   </div>
 </dialog>
@@ -1902,7 +1905,7 @@ html:has(.cz-dlg[open]){overflow:hidden}
     </div>
     <div class="legal">
       <span>© <span id="year">2026</span> Investigación Profesional. Sede principal en Quito, Ecuador · Colombia · Perú · México.</span>
-      <span><a href="privacidad.html">Política de privacidad</a> · <a href="terminos.html">Términos de uso</a> · <a href="seguridad.html">Seguridad</a></span>
+      <span><a href="privacidad.html">Política de privacidad</a> · <a href="terminos.html">Términos de uso</a> · <a href="seguridad.html">Seguridad</a> · <a class="voz-pie" href="voz.html"><img src="voz-icono.png" alt="" width="18" height="18">Estudio de Voz</a></span>
     </div>
   </div>
 </footer>
